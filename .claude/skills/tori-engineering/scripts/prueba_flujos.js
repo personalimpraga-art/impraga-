@@ -54,6 +54,7 @@ async function main() {
 
   // ── FLUJO B: deleteLiqFactura con confirm=true ──
   env.ctx.window.confirm = () => true;
+  env.ctx.window.toriConfirm = async () => true;   // v5.97+/v5.110: deleteLiqFactura usa la ventana propia toriConfirm (async)
   await env.ctx.deleteLiqFactura('F_BORRAR.xlsx');
   await env.esperar(300);
   const borrada = !T.facturas.some(f => f.name === 'F_BORRAR.xlsx');

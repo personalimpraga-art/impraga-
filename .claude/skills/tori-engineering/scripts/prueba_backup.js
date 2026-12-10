@@ -83,6 +83,11 @@ function poblarTodo(env) {
     tori_dist_overrides: { BOLSO: 12, 'CORTINA DE BAÑO': 20 },
     tori_dist_seeded: { v: 1 },
     tori_dist_nuevos: [{ ref: 'PG0009', dosis: 2 }],
+    praga_no_traer_v1: { 'pg0007': { motivo: 'Defectos', fecha: '2026-03-01' } },
+    tori_segunda_oport_v1: { '210-200': { fecha: '2026-03-02' } },
+    // v5.111: nube (Supabase) — la configuración y el estado de sincronización viajan en el backup
+    tori_nube_cfg_v1: { url: 'https://ejemplo.supabase.co', anonKey: 'sb_publishable_prueba', email: 'prueba@ejemplo.com', rol: 'oficina' },
+    tori_nube_estado_v1: { conocidos: { 'fac:CONT_2026_01.xlsx': { hash: 'abc', updated_at: '2026-03-01T00:00:00.000Z' } }, ultimaSync: '2026-03-01T00:00:00.000Z' },
   };
   for (const [k, v] of Object.entries(ls)) env.localStorage.setItem(k, JSON.stringify(v));
   // PI2: catalogo (keyPath 'ref') + meta con claves dinámicas
@@ -161,7 +166,8 @@ async function main() {
   debe(Array.isArray(s1.prodChina) && s1.prodChina.length === 1 && s1.prodChina[0].rows.length === 1, 'Producción China con rows[] presente');
   const clavesMotor = ['tori_params', 'praga_cost_db_v1', 'praga_china_db_v1', 'praga_cubicaje_db_v1',
     'praga_reorden_history_v1', 'praga_reorden_params', 'praga_ext_files_log_v1', 'praga_cloud_url_v1',
-    'tori_dist_overrides', 'tori_dist_seeded', 'tori_dist_nuevos', 'tori_macro_live'];
+    'tori_dist_overrides', 'tori_dist_seeded', 'tori_dist_nuevos', 'tori_macro_live',
+    'praga_no_traer_v1', 'tori_segunda_oport_v1', 'tori_nube_cfg_v1', 'tori_nube_estado_v1'];
   for (const k of clavesMotor) debe(k in s1.motor, `motor.${k} presente en el backup`);
   debe((s1.pi2.catalogo || []).length === 2, 'PI2 catálogo completo');
   debe(s1.pi2.meta && 'facturas' in s1.pi2.meta && 'params' in s1.pi2.meta, 'PI2 meta con claves dinámicas (invariante 5)');

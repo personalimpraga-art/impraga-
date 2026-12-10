@@ -1,0 +1,236 @@
+/**
+ * prueba_nube.js — NUBE v5.111 (Supabase simulado en memoria, sin internet):
+ *   A. OFICINA puebla todo → login → sincroniza: sube secciones + facturas SIN fotos (ni una foto en la nube).
+ *   B. CONSULTA (online) baja todo: facturas con recuadro gris donde había foto, parámetros, Motor, San Benito,
+ *      Producción China, PI2; no toca el disco; los Excel con fotos quedan bloqueados.
+ *   C. Online sube una factura NUEVA por el flujo real (handleFacturas) → la oficina la BAJA y la fusiona sin perder
+ *      sus fotos; un cambio remoto de una factura existente llega a la oficina conservando las fotos locales.
+ *   D. La oficina recarga la MISMA factura con fotos bajo otro nombre de archivo → REEMPLAZA (mismo Nº y proveedor),
+ *      la nube recibe la versión nueva y una lápida de la vieja; online la refleja.
+ *   E. Borrar en la oficina → lápida → desaparece en online. Online nunca borra nada de la oficina.
+ *   F. Oficina herida (sin facturas, pero recuerda que las tenía): NO manda lápidas ni pisa la nube; baja lo que hay.
+ *   G. Sin internet / error de red: TORI sigue igual; sesión vencida → se refresca sola.
+ *
+ * Uso:  node prueba_nube.js [dir_bloques]        (default /tmp/tori_bloques)
+ */
+'use strict';
+const path = require('path');
+const vm = require('vm');
+const { crearEntorno } = require('./entorno_tori');
+const { crearNubeFalsa, CLAVE_OK } = require('./nube_falsa');
+
+const FOTO1 = 'data:image/jpeg;base64,/9j/FOTOPRUEBA_A==';
+const FOTO2 = 'data:image/jpeg;base64,/9j/FOTOPRUEBA_B==';
+const FOTO3 = 'data:image/jpeg;base64,/9j/FOTOPRUEBA_C==';
+const URL_NUBE = 'https://falsa.supabase.co';
+let ok = true, n = 0;
+function check(cond, msg) { n++; console.log((cond ? '✔ ' : '✘ ') + msg); if (!cond) ok = false; return cond; }
+const evalCtx = (env, expr) => vm.runInContext(expr, env.ctx);
+
+function handleFSA(capturas) {
+  return { name: 'TORI_PRAGA_backup.json', kind: 'file',
+    queryPermission: async () => 'granted', requestPermission: async () => 'granted',
+    createWritable: async () => ({ write: async d => capturas.push(String(d)), close: async () => {} }) };
+}
+async function bootear(dirBloques, nube, rol, capturas, conSesion) {
+  const env = crearEntorno();
+  env.ctx.__nubeSinAuto = true;               // sin timers automáticos: la prueba manda
+  env.ctx.__nubeSinRecarga = true;
+  env.ctx.fetch = nube.fetch;                 // el "internet" de la prueba
+  env.idb.sembrar('praga_fsa_v1', 'data', 'fileHandle', handleFSA(capturas));
+  env.localStorage.setItem('tori_nube_cfg_v1', JSON.stringify({ url: URL_NUBE, anonKey: 'sb_publishable_prueba', email: 'andres@prueba.com', rol }));
+  if (conSesion) env.localStorage.setItem('tori_nube_sesion_v1', JSON.stringify({ access_token: 'tok-andres@prueba.com', refresh_token: 'ref-andres@prueba.com', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u-1', email: 'andres@prueba.com' } }));
+  env.cargarBloque(path.join(dirBloques, 'bloque_0.js'));
+  env.cargarBloque(path.join(dirBloques, 'bloque_3.js'));
+  await env.esperar(400);
+  env.ctx.window._toriDatosListos = true;
+  env.ctx.window.toriConfirm = async () => true;
+  // Lo que en el navegador hace el módulo PI2 al montar (crea sus stores con keyPath 'ref'); el DOM
+  // permisivo no tiene <select>.options, así que el repintado del Liquidador se neutraliza.
+  env.idb._dbs.PragaPI2 = env.idb._dbs.PragaPI2 || { stores: {} };
+  env.idb._dbs.PragaPI2.stores.catalogo = env.idb._dbs.PragaPI2.stores.catalogo || { keyPath: 'ref', data: new Map() };
+  env.idb._dbs.PragaPI2.stores.meta = env.idb._dbs.PragaPI2.stores.meta || { keyPath: null, data: new Map() };
+  env.ctx.renderLiqScreen = () => {};
+  return env;
+}
+function poblarOficina(env) {
+  const T = env.ctx.TORI;
+  T.facturas = [
+    { name: 'F1', loaded: '2026-01-10T08:00:00.000Z', params: { yd: 7.15, dp: 4150 }, meta: { proveedor: 'PRAGA TRADING CO., LTD', invoiceNo: 'INV-001', contenedor: 'C-101' },
+      rows: [{ CAJA: '1', ARTICULO: '210-102', DESCRIPCION: 'BOLSO DAMA CUERO', CANTIDAD_TOTAL: 120, PRECIO: 12, PRECIO_TOTAL: 1440, TOTAL_CBM: 1.2, FOTO: FOTO1 },
+             { CAJA: '2', ARTICULO: 'PG0001', DESCRIPCION: 'CORTINA DE BAÑO', CANTIDAD_TOTAL: 60, PRECIO: 8, PRECIO_TOTAL: 480, TOTAL_CBM: 0.5 }] },
+    { name: 'F2', loaded: '2026-02-05T08:00:00.000Z', params: { yd: 7.2, dp: 4200 }, meta: { proveedor: 'OTRO CO., LTD', invoiceNo: 'INV-002' },
+      rows: [{ CAJA: '1', ARTICULO: 'PG0002', DESCRIPCION: 'RIÑONERA', CANTIDAD_TOTAL: 200, PRECIO: 5, PRECIO_TOTAL: 1000, TOTAL_CBM: 0.9, FOTO: FOTO2 }] },
+  ];
+  T.enCamino = ['F2'];
+  T.sanBenito = { fecha: '2026-03-01', items: { '210-102': { unidades: 50, nombre: 'BOLSO DAMA CUERO' } } };
+  T.prodChina = [{ id: 'pc1', fileName: 'PEDIDO_YUGIN.xlsx', origen: 'DISTRIBUIDOR', fecha: '2026-03-10', items: { pg0003: 300 }, nRefs: 1, nUnids: 300, rows: [{ ref: 'PG0003', descripcion: 'BILLETERA', unidades: 300 }] }];
+  T.macroRows = [{ REFERENCIA: '210-102', NOMBRE: 'BOLSO DAMA CUERO', STOCK: 15, VENTAS: 40 }, { REFERENCIA: 'PG0001', NOMBRE: 'CORTINA', STOCK: 0, VENTAS: 22 }];
+  T.params = Object.assign({}, T.params || {}, { yd: 7.2, dp: 4200, com: 3, env: 2, gan: 30 });
+  env.localStorage.setItem('tori_params', JSON.stringify(T.params));
+  const ls = {
+    praga_cost_db_v1: { '210-102': { costo: 16885 } },
+    praga_china_db_v1: { 'PG0001': { descCn: '浴帘', precioRMB: 12.5, proveedor: 'YUGIN' } },
+    praga_no_traer_v1: { 'pg0007': { motivo: 'Defectos' } },
+    tori_dist_overrides: { BOLSO: 12, 'CORTINA DE BAÑO': 20 },
+  };
+  for (const [k, v] of Object.entries(ls)) env.localStorage.setItem(k, JSON.stringify(v));
+  env.idb.sembrar('PragaPI2', 'catalogo', 'PG0001', { ref: 'PG0001', nombre: 'CORTINA DE BAÑO', precio: 38000, foto: FOTO2 });
+  env.idb.sembrar('PragaPI2', 'catalogo', '210-102', { ref: '210-102', nombre: 'BOLSO DAMA', precio: 45000 });
+  env.idb.sembrar('PragaPI2', 'meta', 'params', { margen: 1.35 });
+}
+const FOTO_GRIS = (env) => env.ctx.NUBE_FOTO_OFICINA;
+
+async function main() {
+  const dirBloques = process.argv[2] || '/tmp/tori_bloques';
+  const nube = crearNubeFalsa();
+  const sinFotos = () => { const t = nube.todo(); return !t.includes('FOTOPRUEBA') && !t.includes('data:image'); };
+
+  /* ── A. OFICINA ── */
+  console.log('── A. Oficina sube todo sin fotos ──');
+  const capA = [];
+  const A = await bootear(dirBloques, nube, 'oficina', capA, false);
+  poblarOficina(A);
+  let falloLogin = null; try { await A.ctx.nubeLogin('andres@prueba.com', 'mala'); } catch (e) { falloLogin = e.message; }
+  check(/credentials|Invalid/i.test(falloLogin || ''), 'A1: contraseña mala → error claro, sin sesión (' + falloLogin + ')');
+  await A.ctx.nubeLogin('andres@prueba.com', CLAVE_OK);
+  check(!!JSON.parse(A.localStorage.getItem('tori_nube_sesion_v1') || 'null'), 'A2: login guarda la sesión en localStorage');
+  check(!!A.ctx.window.__nubeActiva(), 'A3: la nube queda activa (config + sesión)');
+  let r = await A.ctx.nubeSincronizar('prueba-A');
+  const nSecc = Object.keys(nube.filas).filter(k => k.startsWith('sec:')).length;
+  check(r.subidas === nSecc + 2 && r.bajadas === 0, `A4: primera sincronización sube ${r.subidas} filas (${nSecc} secciones + 2 facturas), baja 0`);
+  check(nube.filas['fac:F1'] && nube.filas['fac:F2'] && nube.filas['fac:F1'].origen === 'oficina', 'A5: las 2 facturas están en la nube con origen oficina');
+  const f1n = nube.filas['fac:F1'].datos;
+  check(f1n.rows[0]._fotoOficina === true && !('FOTO' in f1n.rows[0]) && !f1n.rows[1]._fotoOficina, 'A6: la fila con foto va marcada _fotoOficina y SIN la foto; la fila sin foto va limpia');
+  check(f1n.meta && f1n.meta.invoiceNo === 'INV-001' && f1n.params.yd === 7.15, 'A7: meta y params de la factura viajan completos ({...f})');
+  check(sinFotos(), 'A8: NI UNA foto en la nube (ni facturas ni PI2)');
+  check(nube.filas['sec:motor:praga_china_db_v1'] && nube.filas['sec:motor:tori_macro_live'] && nube.filas['sec:sanBenito'] && nube.filas['sec:prodChina'] && nube.filas['sec:params'] && nube.filas['sec:enCamino'], 'A9: secciones del backup presentes (Datos China, macro, San Benito, Producción China, params, en camino)');
+  const cat = nube.filas['sec:pi2:catalogo'].datos;
+  check(cat.length === 2 && cat.find(p => p.ref === 'PG0001')._fotoOficina === true && cat.find(p => p.ref === 'PG0001').foto === null, 'A10: catálogo PI2 sube sin fotos pero marcado');
+  check(!nube.filas['sec:motor:tori_nube_cfg_v1'] && !nube.filas['sec:motor:tori_nube_estado_v1'] && !nube.todo().includes('tori_nube_sesion'), 'A11: la configuración/estado/sesión de la nube NO se suben');
+  r = await A.ctx.nubeSincronizar('prueba-A2');
+  check(r.subidas === 0 && r.bajadas === 0, 'A12: segunda sincronización sin cambios → no sube ni baja nada');
+  const estA = JSON.parse(A.localStorage.getItem('tori_nube_estado_v1'));
+  check(estA.conocidos['fac:F1'] && estA.conocidos['fac:F1'].hash === nube.filas['fac:F1'].hash && !!estA.ultimaSync, 'A13: el estado local recuerda hash y fecha de cada fila (viaja en el backup)');
+  // un cambio real dispara el autosave → la nube se agenda (debounce) y al sincronizar sube SOLO esa factura
+  A.ctx.TORI.facturas[0].params.yd = 7.77;
+  A.ctx.triggerAutosave('liq-params');
+  check(evalCtx(A, '_nubeTimer') != null, 'A14: triggerAutosave agenda la sincronización con la nube (debounce)');
+  evalCtx(A, 'clearTimeout(_nubeTimer); _nubeTimer = null;');
+  const hashAntes = nube.filas['fac:F1'].hash;
+  r = await A.ctx.nubeSincronizar('prueba-A3');
+  check(r.subidas === 1 && nube.filas['fac:F1'].hash !== hashAntes && nube.filas['fac:F1'].datos.params.yd === 7.77, 'A15: cambió una factura → sube SOLO esa (1 fila), con hash nuevo');
+  check(sinFotos(), 'A16: sigue sin fotos en la nube');
+
+  /* ── B. CONSULTA (online) ── */
+  console.log('── B. Equipo de consulta baja todo ──');
+  const capB = [];
+  const B = await bootear(dirBloques, nube, 'online', capB, true);
+  check(B.ctx.window.__nubeEsOnline() === true, 'B1: el equipo arranca en modo consulta');
+  r = await B.ctx.nubeSincronizar('prueba-B');
+  const TB = B.ctx.TORI;
+  check(TB.facturas.length === 2 && r.subidas === 0, `B2: bajó las 2 facturas y no subió nada (bajadas ${r.bajadas})`);
+  const f1b = TB.facturas.find(f => f.name === 'F1');
+  check(f1b && f1b.rows[0].FOTO === FOTO_GRIS(B) && !f1b.rows[1].FOTO, 'B3: donde había foto va el recuadro gris "foto solo en el PC de la oficina"; donde no, nada');
+  check(f1b.params.yd === 7.77 && f1b.meta.invoiceNo === 'INV-001', 'B4: la factura llega con el último cambio de la oficina (yd 7.77) y su meta');
+  check(TB.params.yd === 7.2 && TB.params.gan === 30, 'B5: parámetros del Liquidador aplicados');
+  check(JSON.parse(B.localStorage.getItem('praga_china_db_v1'))['PG0001'].proveedor === 'YUGIN' && JSON.parse(B.localStorage.getItem('praga_no_traer_v1'))['pg0007'], 'B6: bases del Motor (Datos China, NO TRAER) aplicadas en localStorage');
+  check(TB.sanBenito && TB.sanBenito.items['210-102'].unidades === 50 && TB.prodChina.length === 1 && TB.enCamino.includes('F2') && TB.macroRows.length === 2, 'B7: San Benito, Producción China, En camino y macro aplicados');
+  const catB = B.idb.leer("PragaPI2", "catalogo", "PG0001"); 
+  check(catB && catB.foto === FOTO_GRIS(B) && B.idb.leer("PragaPI2", "meta", "params").margen === 1.35, 'B8: PI2 restaurado con recuadro gris en la foto y su meta');
+  check(evalCtx(B, '_fsaHandle') == null && capB.length === 0, 'B9: en consulta NO se toca el archivo de disco (handle ignorado, 0 escrituras)');
+  let excelBloqueado = false; try { await B.ctx._loadExcelJS(); } catch (e) { excelBloqueado = /oficina/.test(e.message); }
+  check(excelBloqueado, 'B10: los Excel con fotos quedan bloqueados en consulta con mensaje claro');
+  check(evalCtx(B, "document.getElementById('nubeBannerOnline') != null"), 'B11: el banner de modo consulta está puesto');
+  // Online sube una factura NUEVA por el flujo REAL de importación (parseInvoiceFile sustituido: sin XLSX)
+  B.ctx.parseInvoiceFile = async () => ({ name: 'NUEVA', loaded: '2026-04-01T08:00:00.000Z', meta: { proveedor: 'YUGIN TRADING CO., LTD', invoiceNo: 'INV-777', contenedor: '' },
+    rows: [{ CAJA: '1', ARTICULO: 'PG0010', DESCRIPCION: 'MORRAL ESCOLAR', CANTIDAD_TOTAL: 90, PRECIO: 20, PRECIO_TOTAL: 1800, TOTAL_CBM: 0.7, QTY_CTN: 30, CTNS: 3 }] });
+  await B.ctx.handleFacturas([{ name: 'NUEVA.xlsx' }]);
+  await B.esperar(200);
+  check(TB.facturas.length === 3 && TB.facturas.some(f => f.name === 'NUEVA'), 'B12: handleFacturas real añadió la factura NUEVA en el equipo de consulta');
+  evalCtx(B, 'clearTimeout(_nubeTimer); _nubeTimer = null;');
+  r = await B.ctx.nubeSincronizar('prueba-B2');
+  check(r.subidas === 1 && nube.filas['fac:NUEVA'] && nube.filas['fac:NUEVA'].origen === 'online' && !nube.filas['fac:NUEVA'].borrada, 'B13: la factura nueva subió a la nube con origen online (y nada más)');
+  check(!nube.filas['sec:params'] || nube.filas['sec:params'].origen === 'oficina', 'B14: el equipo de consulta NUNCA sube secciones (siguen siendo de la oficina)');
+  r = await B.ctx.nubeSincronizar('prueba-B3');
+  check(r.subidas === 0 && r.bajadas === 0, 'B15: otra sincronización en consulta → nada que subir ni bajar');
+
+  /* ── C. La oficina baja la factura online y fusiona ── */
+  console.log('── C. La oficina fusiona lo que llegó de online ──');
+  // además, simular que la factura F2 cambió en la nube (otro equipo de la oficina): la oficina debe bajarla sin perder su foto
+  const f2n = nube.filas['fac:F2']; f2n.datos.params.dp = 4444; f2n.hash = 'h-remoto-nuevo'; f2n.updated_at = new Date(Date.now() + 5000).toISOString();
+  r = await A.ctx.nubeSincronizar('prueba-C');
+  const TA = A.ctx.TORI;
+  check(r.bajadas === 2 && r.facturasNuevas.includes('NUEVA') && TA.facturas.length === 3, 'C1: la oficina bajó la factura online (y el cambio remoto de F2) sin perder las suyas');
+  const nuevaA = TA.facturas.find(f => f.name === 'NUEVA');
+  check(nuevaA && !nuevaA.rows[0].FOTO && nuevaA.meta.invoiceNo === 'INV-777', 'C2: la factura online está en la oficina sin foto (todavía)');
+  const f2a = TA.facturas.find(f => f.name === 'F2');
+  check(f2a.params.dp === 4444 && f2a.rows[0].FOTO === FOTO2, 'C3: el cambio remoto de F2 llegó Y la oficina conservó SU foto');
+  check(TA.facturas.find(f => f.name === 'F1').rows[0].FOTO === FOTO1, 'C4: F1 intacta con su foto');
+  await A.ctx._fsaWriteNow(); await A.esperar(200);
+  const disco = JSON.parse(capA[capA.length - 1]);
+  const fd = disco.secciones.liquidador.facturas;
+  check(fd.some(f => f.name === 'NUEVA') && fd.find(f => f.name === 'F1').rows[0].FOTO === FOTO1 && fd.find(f => f.name === 'F2').rows[0].FOTO === FOTO2, 'C5: el archivo de disco de la oficina lleva la factura online y TODAS las fotos');
+  check(sinFotos(), 'C6: la nube sigue sin fotos');
+
+  /* ── D. La oficina recarga la MISMA factura con fotos, con otro nombre de archivo ── */
+  console.log('── D. Recarga con fotos en la oficina: reemplaza, no duplica ──');
+  A.ctx.parseInvoiceFile = async () => ({ name: 'NUEVA_con_fotos', loaded: '2026-04-02T08:00:00.000Z', meta: { proveedor: 'YUGIN TRADING CO., LTD', invoiceNo: 'INV-777', contenedor: 'C-777' },
+    rows: [{ CAJA: '1', ARTICULO: 'PG0010', DESCRIPCION: 'MORRAL ESCOLAR', CANTIDAD_TOTAL: 90, PRECIO: 20, PRECIO_TOTAL: 1800, TOTAL_CBM: 0.7, QTY_CTN: 30, CTNS: 3, FOTO: FOTO3, _fotoComp: true }] });
+  await A.ctx.handleFacturas([{ name: 'NUEVA_con_fotos.xlsx' }]);
+  await A.esperar(200);
+  check(TA.facturas.length === 3 && !TA.facturas.some(f => f.name === 'NUEVA') && TA.facturas.find(f => f.name === 'NUEVA_con_fotos').rows[0].FOTO === FOTO3, 'D1: misma factura (Nº INV-777, mismo proveedor) con otro nombre → REEMPLAZADA con fotos, sin duplicar (siguen 3)');
+  evalCtx(A, 'clearTimeout(_nubeTimer); _nubeTimer = null;');
+  r = await A.ctx.nubeSincronizar('prueba-D');
+  check(nube.filas['fac:NUEVA'].borrada === true && nube.filas['fac:NUEVA_con_fotos'] && !nube.filas['fac:NUEVA_con_fotos'].borrada && nube.filas['fac:NUEVA_con_fotos'].datos.rows[0]._fotoOficina === true, 'D2: la nube recibe la versión nueva (marcada con foto en oficina) y una lápida de la vieja');
+  check(sinFotos(), 'D3: la foto nueva NO subió a la nube');
+  r = await B.ctx.nubeSincronizar('prueba-D2');
+  check(!TB.facturas.some(f => f.name === 'NUEVA') && TB.facturas.find(f => f.name === 'NUEVA_con_fotos').rows[0].FOTO === FOTO_GRIS(B), 'D4: en consulta la vieja desaparece y la nueva llega con recuadro gris');
+  // la misma factura con distinto proveedor NO se confunde
+  check(!A.ctx._nubeMismaFactura({ meta: { invoiceNo: 'INV-777', proveedor: 'A CO' } }, { meta: { invoiceNo: 'INV-777', proveedor: 'B CO' } }) && !A.ctx._nubeMismaFactura({ meta: { invoiceNo: '' } }, { meta: { invoiceNo: '' } }), 'D5: mismo Nº con otro proveedor, o sin Nº, NO se toman por la misma factura');
+
+  /* ── E. Borrar en la oficina → lápida → online la quita ── */
+  console.log('── E. Borrado en la oficina ──');
+  await A.ctx.deleteLiqFactura('F2'); await A.esperar(200);
+  evalCtx(A, 'clearTimeout(_nubeTimer); _nubeTimer = null;');
+  r = await A.ctx.nubeSincronizar('prueba-E');
+  check(!TA.facturas.some(f => f.name === 'F2') && nube.filas['fac:F2'].borrada === true, 'E1: F2 borrada en la oficina → lápida en la nube');
+  r = await B.ctx.nubeSincronizar('prueba-E2');
+  check(!TB.facturas.some(f => f.name === 'F2') && r.borradasLocal === 1, 'E2: en consulta F2 desaparece');
+  // online NO puede borrar nada de la oficina: aunque quite una factura localmente, la oficina no la pierde
+  const iF1 = TB.facturas.findIndex(f => f.name === 'F1'); TB.facturas.splice(iF1, 1);
+  r = await B.ctx.nubeSincronizar('prueba-E3');
+  check(!nube.filas['fac:F1'].borrada && TB.facturas.some(f => f.name === 'F1'), 'E3: si en consulta se pierde una factura, NO manda lápida: vuelve a bajarla de la nube');
+
+  /* ── F. Oficina herida: sin facturas pero con memoria de haberlas tenido ── */
+  console.log('── F. Oficina sin facturas (arranque herido) ──');
+  const capC = [];
+  const C = await bootear(dirBloques, nube, 'oficina', capC, true);
+  C.localStorage.setItem('tori_nube_estado_v1', A.localStorage.getItem('tori_nube_estado_v1'));
+  const nCatAntes = nube.filas['sec:pi2:catalogo'].datos.length, hashMacroAntes = nube.filas['sec:motor:tori_macro_live'].hash;
+  r = await C.ctx.nubeSincronizar('prueba-F');
+  check(r.recuperacion === true && r.subidas === 0, 'F1: oficina sin facturas → modo recuperación: NO sube nada');
+  check(!nube.filas['fac:F1'].borrada && !nube.filas['fac:NUEVA_con_fotos'].borrada, 'F2: no mandó lápidas de las facturas que "recuerda"');
+  check(nube.filas['sec:pi2:catalogo'].datos.length === nCatAntes && nube.filas['sec:motor:tori_macro_live'].hash === hashMacroAntes, 'F3: no pisó las secciones de la nube con datos vacíos');
+  check(C.ctx.TORI.facturas.length === 2, 'F4: bajó las facturas vivas de la nube (' + C.ctx.TORI.facturas.map(f => f.name).join(', ') + ')');
+
+  /* ── G. Sin internet / error / sesión vencida ── */
+  console.log('── G. Resiliencia ──');
+  A.ctx.navigator.onLine = false;
+  r = await A.ctx.nubeSincronizar('prueba-G');
+  check(r.omitido === 'sin-internet' && TA.facturas.length === 2, 'G1: sin internet → se omite sin tocar nada');
+  A.ctx.navigator.onLine = true;
+  A.ctx.fetch = () => Promise.reject(new TypeError('Failed to fetch'));
+  let errRed = null; try { await A.ctx.nubeSincronizar('prueba-G2'); } catch (e) { errRed = e.message; }
+  check(/conexión/i.test(errRed || '') && TA.facturas.length === 2 && TA.facturas.find(f => f.name === 'F1').rows[0].FOTO === FOTO1, 'G2: red caída → error claro, datos locales intactos');
+  A.ctx.fetch = nube.fetch;
+  const ses = JSON.parse(A.localStorage.getItem('tori_nube_sesion_v1')); ses.expires_at = 1; A.localStorage.setItem('tori_nube_sesion_v1', JSON.stringify(ses));
+  const logAntes = nube.log.length;
+  r = await A.ctx.nubeSincronizar('prueba-G3');
+  check(nube.log.slice(logAntes).some(l => l.query.includes('refresh_token')) && JSON.parse(A.localStorage.getItem('tori_nube_sesion_v1')).access_token === 'tok-refrescado' && !r.omitido, 'G3: sesión vencida → se refresca sola y sincroniza');
+  check(evalCtx(A, "typeof _nubeHttpCurl === 'function' && typeof nubeAbrirConfig === 'function'"), 'G4: transporte curl (app de escritorio) y pantalla de configuración presentes');
+
+  console.log(ok ? `\n★ NUBE: PASARON ${n}/${n} verificaciones` : `\n★ NUBE: FALLARON (${n} verificaciones)`);
+  process.exit(ok ? 0 : 1);
+}
+main().catch(e => { console.error('ERROR FATAL:', e); process.exit(1); });
