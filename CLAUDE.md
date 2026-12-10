@@ -5,7 +5,7 @@
 > o se entrega una versión. Si algo aquí contradice el código de TORI, el código
 > manda — y este archivo se corrige.
 >
-> **Última actualización:** 2026-12-10 · **Versión vigente de TORI: v5_111** · **Corre como app de escritorio de Claude (oficial desde 2026-12-10)** · **Nube Supabase fase 1 (sin fotos) desde v5_111**
+> **Última actualización:** 2026-12-10 · **Versión vigente de TORI: v5_111** · **Oficina = TORI.exe con nube (oficial desde la tarde del 2026-12-10) · Consulta desde cualquier lugar = https://tori-praga.netlify.app**
 
 ---
 
@@ -18,49 +18,51 @@ Colombia, capital propio sin deuda.
 Es **un solo archivo HTML** (~750KB). No tiene servidor ni conexión con Claude:
 Claude trabaja sobre copias del archivo y devuelve versiones nuevas.
 
-### TORI corre como APP DE ESCRITORIO DE CLAUDE — OFICIAL desde 2026-12-10
+### Dónde corre TORI — decisión FINAL de Andrés (2026-12-10, tarde)
 
-**Decisión de Andrés (2026-12-10):** la versión oficial de TORI es la **app de
-escritorio de Claude**, instalada desde el artefacto
-https://claude.ai/artifact/KoiitE9UscodfbEe9dNaTC (artefacto privado de Andrés,
-slug `984a6be5-a035-4e51-a010-df0287d25ddb`). El .exe de Electron (abajo) queda
-como respaldo y ya no se actualiza salvo que Andrés lo pida.
+| Rol | Dónde | Qué hace |
+|---|---|---|
+| **OFICINA (oficial, dueño de los datos)** | **TORI.exe** (Electron, carpeta TORI del PC de la oficina) | Trabaja normal; guarda en la bóveda del PC y en `Documentos\Backups TORI`; con ☁ en rol **"PC de la oficina"** sube a Supabase todo SIN fotos y baja/fusiona antes de subir. |
+| **CONSULTA (desde cualquier lugar)** | **https://tori-praga.netlify.app** (mismo HTML publicado en Netlify, proyecto `tori-praga`) | Entra con correo + contraseña de Supabase Auth; ve todo lo que subió la oficina, fotos como recuadro gris, saca Excel SIN fotos y puede subir facturas nuevas a la Liquidación. |
+| App de escritorio de Claude (artefacto) | https://claude.ai/artifact/KoiitE9UscodfbEe9dNaTC (slug `984a6be5-a035-4e51-a010-df0287d25ddb`) | Sigue publicada y el HTML la sigue soportando (capa `toriCompat`), pero **NO es la oficial**: dentro del artefacto la CSP bloquea la salida a Supabase, así que allí la nube no funciona. Fue "oficial" solo unas horas la mañana del 2026-12-10. |
 
-- La v5_110 añadió la **capa de compatibilidad** `<script id="toriCompat">` (ver
-  §6): dentro de Claude redirige descargas, diálogos, impresión y el archivo en
-  disco a la API de la plataforma; fuera de Claude es inerte. **Toda versión
-  nueva conserva esa capa** y usa `toriConfirm`/`toriPrompt` (nunca `confirm()`,
-  `prompt()` ni `alert()` nativos: en un artefacto no abren nada).
-- Los datos viven dentro de la app instalada y, cuando Andrés enlaza el archivo
-  en el Hub, también en `Documentos\TORI PRAGA\TORI_PRAGA_backup.json`
-  (escritura atómica, el anterior se rota). Cambiar de versión no toca los datos.
-- **Cómo se entrega una versión nueva (v5_111 en adelante):** Claude crea la
-  versión desde la vigente, corre la regresión + `prueba_compat.js`, **republica
-  el mismo artefacto** (publish_files con el slug y la `base_version` de
-  get_artifact; las capacidades declaradas se conservan), sube el HTML y esta
-  wiki a la rama principal de GitHub, y le dice a Andrés que cierre y reabra la
-  app: el enlace no cambia y la app instalada se actualiza sola.
-- Capacidades declaradas del artefacto: `desktop`, `downloads`, `ui`; el
-  manifiesto del HTML pide `full-access` (necesario para el backup en disco).
-- **Nube (desde v5_111, fase 1 sin fotos):** el PC de la oficina sigue siendo el
-  DUEÑO de los datos y, además de guardar en disco, sube a Supabase un snapshot
-  SIN fotos (por sección y por factura, solo lo que cambió, tabla `tori_nube`).
-  Otro equipo abre el mismo HTML en rol **Consulta (online)**: baja lo último,
-  muestra las fotos como recuadro gris "foto solo en el PC de la oficina", no
-  escribe en disco ni pide permisos, y solo puede subir facturas nuevas a la
-  Liquidación; al recargar esa factura en la oficina con fotos (mismo Nº y
-  proveedor) se REEMPLAZA, no se duplica. La oficina baja y fusiona antes de
+Por qué: Andrés quería ver y descargar la información del Liquidador desde Chía
+o cualquier otro lugar con contraseña. El artefacto de Claude no puede hablar con
+Supabase; el .exe sí (esquema `tori://` con fetch/CORS habilitados, sin CSP). Se
+descartó el transporte curl.exe/childProcess dentro del artefacto y la base de
+datos propia de los artefactos (sin probar).
+
+- **Toda versión nueva conserva la capa `<script id="toriCompat">`** (ver v5_110
+  en §6) y usa `toriConfirm`/`toriPrompt` (nunca `confirm()`, `prompt()` ni
+  `alert()` nativos): así el mismo archivo corre en el .exe, en Netlify y en el
+  artefacto.
+- **Cómo se entrega una versión nueva (v5_112 en adelante):** Claude crea la
+  versión desde la vigente, corre la regresión completa (en Windows
+  `PYTHON="py -3"`), sube el HTML y esta wiki a la rama principal de GitHub, y:
+  1. **Oficina:** Andrés arrastra el HTML encima de `ACTUALIZAR_FACIL.bat` y
+     reabre TORI.exe (ver abajo).
+  2. **Consulta:** Claude publica el mismo HTML en Netlify `tori-praga` (skill
+     `publicar-app-praga`; el paquete lleva `index.html` que redirige +
+     `tori_nube_config.json` con URL + clave pública + rol online, sin
+     contraseñas). Si el deploy por CLI/MCP está bloqueado, Andrés arrastra el
+     zip en app.netlify.com → tori-praga → Deploys.
+  3. Republicar el artefacto de Claude es opcional (publish_files con el slug y
+     la `base_version` de get_artifact).
+- **Nube (desde v5_111, fase 1 sin fotos):** el PC de la oficina es el DUEÑO de
+  los datos y, además de guardar en disco, sube a Supabase un snapshot SIN fotos
+  (por sección y por factura, solo lo que cambió, tabla `tori_nube` en el
+  proyecto `praga-retail`; **no tocar `praga-cobranza`**). La consulta baja lo
+  último, no escribe en disco ni pide permisos, y solo puede subir facturas
+  nuevas a la Liquidación; al recargar esa factura en la oficina con fotos (mismo
+  Nº y proveedor) se REEMPLAZA, no se duplica. La oficina baja y fusiona antes de
   subir y JAMÁS borra datos locales por lo que diga la nube. Configuración: ☁ en
   la barra superior (URL del proyecto + clave pública + correo/contraseña; quedan
   en localStorage y viajan en el backup; la sesión NO viaja). Esquema SQL en
-  `nube/supabase_tori_nube.sql`; **ninguna clave ni correo va al repo**. Transporte:
-  `fetch` directo. Decisión de Andrés (2026-12-10): la OFICINA con nube corre en
-  **TORI.exe** (dentro del artefacto de Claude la CSP bloquea la salida y la nube
-  avisa) y la CONSULTA es el mismo HTML publicado en Netlify (`tori-praga`) con
-  `tori_nube_config.json` (URL + clave pública, rol online); se entra con el
-  correo y contraseña de Supabase Auth. Quién es "oficial" en §1 lo ajusta Andrés.
+  `nube/supabase_tori_nube.sql` (APLICADO el 2026-12-10); **ninguna clave,
+  correo ni contraseña va al repo**. Transporte: `fetch` directo. Fase 2
+  (fotos en la nube) no está decidida.
 
-### El .exe de Electron (respaldo, ya no es el oficial) — desde 2026-07-23
+### El .exe de Electron (la OFICINA oficial) — desde 2026-07-23
 
 TORI ya **no corre en Chrome**: corre como aplicación de escritorio (**TORI.exe**,
 Electron) construida desde la carpeta `desktop/` de este repo. Los datos viven en
@@ -205,10 +207,10 @@ El mapa técnico detallado (bloques, persistencia, los 10 invariantes) vive en
 2. **Reportar bugs con el escenario completo**: qué archivo subiste (adjúntalo),
    qué botón tocaste, qué esperabas, qué salió.
 3. Claude parte SIEMPRE de la última versión (la del chat manda sobre la del proyecto).
-4. Al recibir la versión nueva (desde 2026-12-10): Claude ya la republicó en el
-   artefacto y la subió a GitHub; Andrés solo **cierra y reabre la app TORI de
-   Claude** y verifica el pill de versión. (Solo si quisiera seguir usando el
-   .exe de respaldo: arrastrar el HTML encima de `ACTUALIZAR_FACIL.bat`.)
+4. Al recibir la versión nueva: Andrés **arrastra el HTML encima de
+   `ACTUALIZAR_FACIL.bat`**, reabre TORI.exe y verifica el pill de versión. La
+   copia de consulta (https://tori-praga.netlify.app) la publica Claude; si el
+   deploy automático está bloqueado, Andrés arrastra el zip en Netlify.
 5. Si la conversación se pone pesada, Claude entrega lo probado y se sigue en
    chat nuevo.
 6. **Las ramas del repositorio** (regla desde 2026-08-03, autorizada por Andrés):
@@ -240,7 +242,7 @@ El mapa técnico detallado (bloques, persistencia, los 10 invariantes) vive en
   se construye cuando él fija la regla. Para bugs y pedidos concretos: actuar directo.
 
 ### Qué mantener actualizado en el proyecto
-- [ ] La última versión de TORI (reemplazar, no acumular) — en GitHub Y republicada en el artefacto de Claude
+- [ ] La última versión de TORI (reemplazar, no acumular) — en GitHub, en TORI.exe (ACTUALIZAR_FACIL.bat) y publicada en Netlify `tori-praga`
 - [ ] Este CLAUDE.md (regla nueva de la junta → editar §3; entrega → añadir a §6)
 - [x] Carpeta `muestras/` con archivos reales: factura de contenedor (PRAGA145,
       con fotos) y macro de inventario (03/08/2026). Pendiente: un Excel YUGIN
