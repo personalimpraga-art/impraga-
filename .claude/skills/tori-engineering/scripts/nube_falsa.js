@@ -5,7 +5,7 @@
  *   GET  /rest/v1/tori_nube?select=…                (índice sin datos)
  *   POST /rest/v1/rpc/tori_nube_leer  {p_claves}     (filas con datos)
  *   POST /rest/v1/tori_nube?select=clave,updated_at  (upsert por clave, Prefer merge-duplicates)
- * Se puede usar como `fetch` falso dentro del entorno vm o detrás de un servidor http real (prueba curl).
+ * Se puede usar como `fetch` falso dentro del entorno vm o detrás de un servidor http real.
  */
 'use strict';
 const CLAVE_OK = 'clave-prueba';
@@ -68,7 +68,7 @@ function crearNubeFalsa() {
         return Promise.resolve({ status, ok: status < 300, text: async () => texto, json: async () => JSON.parse(texto) });
       } catch (e) { return Promise.reject(e); }
     },
-    /** servidor http real (para probar el transporte curl) */
+    /** servidor http real (por si hace falta probar contra red de verdad) */
     servir() {
       const http = require('http');
       return new Promise((res) => {

@@ -139,8 +139,19 @@ async function main() {
   const catB = B.idb.leer("PragaPI2", "catalogo", "PG0001"); 
   check(catB && catB.foto === FOTO_GRIS(B) && B.idb.leer("PragaPI2", "meta", "params").margen === 1.35, 'B8: PI2 restaurado con recuadro gris en la foto y su meta');
   check(evalCtx(B, '_fsaHandle') == null && capB.length === 0, 'B9: en consulta NO se toca el archivo de disco (handle ignorado, 0 escrituras)');
-  let excelBloqueado = false; try { await B.ctx._loadExcelJS(); } catch (e) { excelBloqueado = /oficina/.test(e.message); }
-  check(excelBloqueado, 'B10: los Excel con fotos quedan bloqueados en consulta con mensaje claro');
+  // ExcelJS falso con la forma real (Workbook.prototype.addImage / addWorksheet): en consulta el recuadro gris no se incrusta
+  const FakeWB = function () {}; FakeWB.prototype.addImage = function () { return 7; };
+  FakeWB.prototype.addWorksheet = function () { return { puestas: 0, addImage: function (id) { this.puestas++; return id; } }; };
+  B.ctx.window.ExcelJS = { Workbook: FakeWB };
+  let excelOK = false;
+  try {
+    const X = await B.ctx._loadExcelJS(); const wb = new X.Workbook(); const ws = wb.addWorksheet('x');
+    const gris = wb.addImage({ base64: FOTO_GRIS(B), extension: 'jpeg' }); const real = wb.addImage({ base64: 'data:image/jpeg;base64,AAAA', extension: 'jpeg' });
+    ws.addImage(gris, {}); ws.addImage(real, {});
+    const thumb = await B.ctx._fotoThumbForExport(FOTO_GRIS(B), 480, 0.78);
+    excelOK = gris === -1 && real === 7 && ws.puestas === 1 && thumb === FOTO_GRIS(B);
+  } catch (e) { console.log('   (B10 error: ' + e.message + ')'); }
+  check(excelOK, 'B10: en consulta los Excel salen SIN fotos (el recuadro gris no se incrusta, una foto real sí, el recuadro no pasa por canvas)');
   check(evalCtx(B, "document.getElementById('nubeBannerOnline') != null"), 'B11: el banner de modo consulta está puesto');
   // Online sube una factura NUEVA por el flujo REAL de importación (parseInvoiceFile sustituido: sin XLSX)
   B.ctx.parseInvoiceFile = async () => ({ name: 'NUEVA', loaded: '2026-04-01T08:00:00.000Z', meta: { proveedor: 'YUGIN TRADING CO., LTD', invoiceNo: 'INV-777', contenedor: '' },
@@ -228,7 +239,7 @@ async function main() {
   const logAntes = nube.log.length;
   r = await A.ctx.nubeSincronizar('prueba-G3');
   check(nube.log.slice(logAntes).some(l => l.query.includes('refresh_token')) && JSON.parse(A.localStorage.getItem('tori_nube_sesion_v1')).access_token === 'tok-refrescado' && !r.omitido, 'G3: sesión vencida → se refresca sola y sincroniza');
-  check(evalCtx(A, "typeof _nubeHttpCurl === 'function' && typeof nubeAbrirConfig === 'function'"), 'G4: transporte curl (app de escritorio) y pantalla de configuración presentes');
+  check(evalCtx(A, "typeof _nubeHttpCurl === 'undefined' && typeof _nubeExcelSinFotos === 'function' && typeof nubeAbrirConfig === 'function'"), 'G4: sin transporte curl (decisión 2026-12-10), Excel sin fotos online y pantalla de configuración presentes');
 
   console.log(ok ? `\n★ NUBE: PASARON ${n}/${n} verificaciones` : `\n★ NUBE: FALLARON (${n} verificaciones)`);
   process.exit(ok ? 0 : 1);

@@ -15002,9 +15002,9 @@ async function fsaHubAccion() {
      nunca por snapshot completo. La oficina JAMÁS borra datos locales por
      lo que diga la nube.
    · Sin internet TORI funciona igual que hoy. La nube se suma, no reemplaza.
-   · Transporte: fetch() si el entorno lo permite; dentro del artefacto de
-     Claude (CSP bloquea fetch a otros hosts) usa curl.exe vía
-     desktop.childProcess (app de escritorio con full-access).
+   · Transporte: fetch() directo. La oficina corre en TORI.exe (Electron) y la
+     consulta en la copia web (Netlify); dentro del artefacto de Claude la CSP
+     bloquea la salida y la nube avisa que use el .exe o la web.
    · Claves: URL del proyecto + clave pública (anon/publishable) se piden una
      vez y quedan en localStorage (viajan en el backup). La SESIÓN (tokens)
      NO viaja en el backup a propósito (credencial, propia de cada equipo).
@@ -15056,63 +15056,22 @@ function _nubeHash(str) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
-/* ── Transporte HTTP: fetch → curl (app de escritorio de Claude) ──────── */
-let _nubeFetchBloqueado = false;
-async function _nubeDesktop() {
-  try {
-    if (!(window.claude && typeof window.claude.use === 'function')) return null;
-    const d = await window.claude.use('desktop');
-    return (d && d.fs && d.childProcess && d.os) ? d : null;
-  } catch (e) { return null; }
-}
+/* ── Transporte HTTP: fetch directo (TORI.exe, la copia web en Netlify y Chrome lo permiten) ── */
 async function _nubeHttp(metodo, ruta, cuerpo, headersExtra) {
   const cfg = _nubeCfg();
   if (!cfg || !cfg.url || !cfg.anonKey) throw new Error('La nube no está configurada');
   const url = String(cfg.url).replace(/\/+$/, '') + ruta;
   const headers = Object.assign({ 'apikey': cfg.anonKey, 'Content-Type': 'application/json' }, headersExtra || {});
   const bodyStr = (cuerpo === undefined || cuerpo === null) ? null : JSON.stringify(cuerpo);
-  if (!_nubeFetchBloqueado && typeof fetch === 'function') {
-    try {
-      const r = await fetch(url, { method: metodo, headers, body: bodyStr });
-      return { status: r.status, texto: await r.text() };
-    } catch (e) {
-      // "Failed to fetch": CSP del artefacto o sin red. Si hay escritorio, probar curl.
-      const d = await _nubeDesktop();
-      if (!d) throw new Error('Sin conexión con la nube (' + (e && e.message || e) + ')');
-      const r2 = await _nubeHttpCurl(d, metodo, url, headers, bodyStr);
-      _nubeFetchBloqueado = true;   // en esta ventana fetch no sirve: curl de aquí en adelante
-      return r2;
-    }
+  if (typeof fetch !== 'function') throw new Error('Este entorno no permite conexión con la nube');
+  let r;
+  try { r = await fetch(url, { method: metodo, headers, body: bodyStr }); }
+  catch (e) {
+    // "Failed to fetch": sin red, o un marco que bloquea la salida (el artefacto de Claude). La oficina usa TORI.exe.
+    const enClaude = !!(window.claude && typeof window.claude.use === 'function');
+    throw new Error('Sin conexión con la nube' + (enClaude ? ': dentro de la app de Claude no hay salida a internet; usa TORI.exe o la versión web' : '') + ' (' + (e && e.message || e) + ')');
   }
-  const d = await _nubeDesktop();
-  if (!d) throw new Error('Sin conexión con la nube');
-  return _nubeHttpCurl(d, metodo, url, headers, bodyStr);
-}
-let _nubeCurlN = 0;
-async function _nubeHttpCurl(d, metodo, url, headers, bodyStr) {
-  if (/["\r\n]/.test(url)) throw new Error('URL inválida para curl');
-  const tmp = String(await d.os.tmpdir()).replace(/\\/g, '/').replace(/\/+$/, '') + '/tori_nube';
-  await d.fs.mkdir(tmp, { recursive: true }).catch(() => {});
-  const id = Date.now().toString(36) + '_' + (++_nubeCurlN);
-  const fIn = tmp + '/req_' + id + '.json', fOut = tmp + '/res_' + id + '.json', fHdr = tmp + '/hdr_' + id + '.txt';
-  let cmd = 'curl.exe -s -S --max-time 180 -X ' + metodo + ' "' + url + '" -D "' + fHdr + '" -o "' + fOut + '"';
-  for (const k of Object.keys(headers)) {
-    const v = String(headers[k]);
-    if (/["\r\n%]/.test(k + v)) throw new Error('Encabezado inválido para curl: ' + k);
-    cmd += ' -H "' + k + ': ' + v + '"';
-  }
-  if (bodyStr !== null) { await d.fs.writeFile(fIn, bodyStr, 'utf8'); cmd += ' --data-binary "@' + fIn + '"'; }
-  try {
-    const r = await d.childProcess.exec(cmd, { timeout: 190000 });
-    const hdr = await d.fs.readFile(fHdr, 'utf8').catch(() => '');
-    const m = hdr.match(/HTTP\/[\d.]+\s+(\d{3})/g);
-    const status = m ? parseInt(m[m.length - 1].slice(-3), 10) : 0;
-    if (!status) throw new Error('curl: ' + ((r && (r.stderr || '').trim()) || ('código ' + (r && r.code))));
-    const texto = await d.fs.readFile(fOut, 'utf8').catch(() => '');
-    return { status, texto };
-  } finally {
-    await Promise.all([fIn, fOut, fHdr].map(f => Promise.resolve().then(() => d.fs.rm(f, { force: true })).catch(() => {})));   // esperar la limpieza: sin huérfanos en tmp
-  }
+  return { status: r.status, texto: await r.text() };
 }
 function _nubeMsgError(texto, status) {
   try { const j = JSON.parse(texto); return j.msg || j.message || j.error_description || j.error || j.hint || ('HTTP ' + status); }
@@ -15155,6 +15114,25 @@ async function _nubeApi(metodo, ruta, cuerpo, prefer) {
 async function nubeCambiarPassword(nueva) {
   if (!nueva || nueva.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres');
   await _nubeApi('PUT', '/auth/v1/user', { password: nueva });
+}
+
+/* Modo consulta: ExcelJS ignora el recuadro gris (SVG) → Excel sin fotos, el resto intacto */
+function _nubeExcelSinFotos(ExcelJS) {
+  if (!ExcelJS || !ExcelJS.Workbook || ExcelJS.Workbook.prototype.__nubeSinFotos) return;
+  const WB = ExcelJS.Workbook.prototype;
+  const origAdd = WB.addImage, origWs = WB.addWorksheet;
+  WB.addImage = function (img) {
+    const b = (img && img.base64) || '';
+    if (typeof b === 'string' && (b.startsWith('data:image/svg') || (window.NUBE_FOTO_OFICINA && b === window.NUBE_FOTO_OFICINA))) return -1;
+    return origAdd.apply(this, arguments);
+  };
+  WB.addWorksheet = function () {
+    const ws = origWs.apply(this, arguments);
+    const o = ws.addImage;
+    ws.addImage = function (id) { if (id === -1) return; return o.apply(this, arguments); };
+    return ws;
+  };
+  WB.__nubeSinFotos = true;
 }
 
 /* ── Qué sube: secciones del snapshot (sin fotos) + una fila por factura ── */
@@ -15570,11 +15548,17 @@ function _nubeAplicarModo() {
   _nubeUI();
 }
 (function () {
-  // Exports con fotos: en modo consulta no hay fotos reales → se avisa en vez de generar Excel con recuadros grises
+  // Exports Excel en modo consulta: salen SIN fotos (el recuadro gris no se incrusta; la celda de foto queda vacía)
   const _origLoad = window._loadExcelJS;
   window._loadExcelJS = function () {
-    if (window.__nubeEsOnline()) { const m = 'Los Excel con fotos solo se generan en el PC de la oficina (aquí no hay fotos)'; try { toast(m, 'red'); } catch (e) {} return Promise.reject(new Error(m)); }
-    return _origLoad.apply(this, arguments);
+    const p = _origLoad.apply(this, arguments);
+    if (!window.__nubeEsOnline()) return p;
+    return p.then(ExcelJS => { _nubeExcelSinFotos(ExcelJS); return ExcelJS; });
+  };
+  const _origThumb = window._fotoThumbForExport;
+  if (typeof _origThumb === 'function') window._fotoThumbForExport = function (dataUrl) {
+    if (window.__nubeEsOnline() && String(dataUrl || '').startsWith('data:image/svg')) return Promise.resolve(dataUrl);   // el recuadro no pasa por canvas
+    return _origThumb.apply(this, arguments);
   };
   const _origBackupFotos = window.exportarBackupConFotos;
   if (typeof _origBackupFotos === 'function') window.exportarBackupConFotos = function () {
