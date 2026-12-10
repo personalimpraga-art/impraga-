@@ -5,7 +5,7 @@
 > o se entrega una versión. Si algo aquí contradice el código de TORI, el código
 > manda — y este archivo se corrige.
 >
-> **Última actualización:** 2026-12-10 · **Versión vigente de TORI: v5_110**
+> **Última actualización:** 2026-12-10 · **Versión vigente de TORI: v5_110** · **Corre como app de escritorio de Claude (oficial desde 2026-12-10)**
 
 ---
 
@@ -18,7 +18,32 @@ Colombia, capital propio sin deuda.
 Es **un solo archivo HTML** (~750KB). No tiene servidor ni conexión con Claude:
 Claude trabaja sobre copias del archivo y devuelve versiones nuevas.
 
-### TORI corre como app de escritorio (.exe) — desde 2026-07-23
+### TORI corre como APP DE ESCRITORIO DE CLAUDE — OFICIAL desde 2026-12-10
+
+**Decisión de Andrés (2026-12-10):** la versión oficial de TORI es la **app de
+escritorio de Claude**, instalada desde el artefacto
+https://claude.ai/artifact/KoiitE9UscodfbEe9dNaTC (artefacto privado de Andrés,
+slug `984a6be5-a035-4e51-a010-df0287d25ddb`). El .exe de Electron (abajo) queda
+como respaldo y ya no se actualiza salvo que Andrés lo pida.
+
+- La v5_110 añadió la **capa de compatibilidad** `<script id="toriCompat">` (ver
+  §6): dentro de Claude redirige descargas, diálogos, impresión y el archivo en
+  disco a la API de la plataforma; fuera de Claude es inerte. **Toda versión
+  nueva conserva esa capa** y usa `toriConfirm`/`toriPrompt` (nunca `confirm()`,
+  `prompt()` ni `alert()` nativos: en un artefacto no abren nada).
+- Los datos viven dentro de la app instalada y, cuando Andrés enlaza el archivo
+  en el Hub, también en `Documentos\TORI PRAGA\TORI_PRAGA_backup.json`
+  (escritura atómica, el anterior se rota). Cambiar de versión no toca los datos.
+- **Cómo se entrega una versión nueva (v5_111 en adelante):** Claude crea la
+  versión desde la vigente, corre la regresión + `prueba_compat.js`, **republica
+  el mismo artefacto** (publish_files con el slug y la `base_version` de
+  get_artifact; las capacidades declaradas se conservan), sube el HTML y esta
+  wiki a la rama principal de GitHub, y le dice a Andrés que cierre y reabra la
+  app: el enlace no cambia y la app instalada se actualiza sola.
+- Capacidades declaradas del artefacto: `desktop`, `downloads`, `ui`; el
+  manifiesto del HTML pide `full-access` (necesario para el backup en disco).
+
+### El .exe de Electron (respaldo, ya no es el oficial) — desde 2026-07-23
 
 TORI ya **no corre en Chrome**: corre como aplicación de escritorio (**TORI.exe**,
 Electron) construida desde la carpeta `desktop/` de este repo. Los datos viven en
@@ -163,10 +188,10 @@ El mapa técnico detallado (bloques, persistencia, los 10 invariantes) vive en
 2. **Reportar bugs con el escenario completo**: qué archivo subiste (adjúntalo),
    qué botón tocaste, qué esperabas, qué salió.
 3. Claude parte SIEMPRE de la última versión (la del chat manda sobre la del proyecto).
-4. Al recibir la versión nueva: descargarla, **arrastrarla encima de
-   `ACTUALIZAR_FACIL.bat`**, cerrar y reabrir TORI.exe (verificar el pill de
-   versión), y **reemplazarla en el conocimiento del proyecto** (una sola
-   versión, la última).
+4. Al recibir la versión nueva (desde 2026-12-10): Claude ya la republicó en el
+   artefacto y la subió a GitHub; Andrés solo **cierra y reabre la app TORI de
+   Claude** y verifica el pill de versión. (Solo si quisiera seguir usando el
+   .exe de respaldo: arrastrar el HTML encima de `ACTUALIZAR_FACIL.bat`.)
 5. Si la conversación se pone pesada, Claude entrega lo probado y se sigue en
    chat nuevo.
 6. **Las ramas del repositorio** (regla desde 2026-08-03, autorizada por Andrés):
@@ -198,7 +223,7 @@ El mapa técnico detallado (bloques, persistencia, los 10 invariantes) vive en
   se construye cuando él fija la regla. Para bugs y pedidos concretos: actuar directo.
 
 ### Qué mantener actualizado en el proyecto
-- [ ] La última versión de TORI (reemplazar, no acumular)
+- [ ] La última versión de TORI (reemplazar, no acumular) — en GitHub Y republicada en el artefacto de Claude
 - [ ] Este CLAUDE.md (regla nueva de la junta → editar §3; entrega → añadir a §6)
 - [x] Carpeta `muestras/` con archivos reales: factura de contenedor (PRAGA145,
       con fotos) y macro de inventario (03/08/2026). Pendiente: un Excel YUGIN
