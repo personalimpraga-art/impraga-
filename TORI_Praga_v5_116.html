@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TORI · Praga v5.115</title>
+<title>TORI · Praga v5.116</title>
 <meta name="claude:search" content="TORI es la herramienta de trabajo de la importadora Praga: liquidador de facturas de contenedores con fotos, Motor Praga Reorden, catálogo PI2 y distribuidor de contenedores. Se usa para cargar facturas Excel, calcular costos y precios, armar órdenes de compra a China y exportar Excel. Funciona como app de escritorio con respaldo automático en disco.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <script id="toriCompat">
-/* ═══ v5.115: CAPA DE COMPATIBILIDAD CLAUDE (artefacto / app de escritorio) ═══
+/* ═══ v5.116: CAPA DE COMPATIBILIDAD CLAUDE (artefacto / app de escritorio) ═══
    TORI publicado como artefacto de Claude corre en un marco que NO permite:
    descargas (<a download>), alert/confirm/prompt nativos, window.open,
    window.print ni los selectores de archivo (showSaveFilePicker /
@@ -840,7 +840,7 @@ td.bold { font-weight: 700; }
 .motor-tabs-wrap { overflow-x:auto; scrollbar-width:none; }
 .motor-tabs-wrap::-webkit-scrollbar { display:none; }
 
-/* ===== v5.115 Distribuidor de Contenedores ===== */
+/* ===== v5.116 Distribuidor de Contenedores ===== */
 .dp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
 .dp-card{background:var(--faint);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
 .dp-card label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:5px;font-weight:700;}
@@ -1376,7 +1376,7 @@ td.pi2-shell .num, .pi2-shell th.num{text-align:right;font-variant-numeric:tabul
 /* ---------- Lightbox / zoom ---------- */
 .pi2-shell .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .15s}
 .pi2-shell .lightbox img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 10px 50px rgba(0,0,0,.5)}
-/* v5.115: visor de foto grande GLOBAL (Orden de Compra, Repetidos, China, Producción China y PI2) */
+/* v5.116: visor de foto grande GLOBAL (Orden de Compra, Repetidos, China, Producción China y PI2) */
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9990;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 #lightbox.hidden{display:none!important}
 #lightbox img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 10px 50px rgba(0,0,0,.5)}
@@ -1440,7 +1440,7 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
     <div class="brand">
       <div class="brand-logo">T</div>
       <div class="brand-text">
-        <div class="brand-name">TORI <span class="brand-ver" style="font-size:11px;font-weight:700;color:#6C5CE7;background:#efeaff;padding:1px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;letter-spacing:.2px;">v5.115</span></div>
+        <div class="brand-name">TORI <span class="brand-ver" style="font-size:11px;font-weight:700;color:#6C5CE7;background:#efeaff;padding:1px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;letter-spacing:.2px;">v5.116</span></div>
         <div class="brand-sub">Torre Integración · Praga</div>
       </div>
     </div>
@@ -1524,7 +1524,7 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
           <span style="font-size:11px;font-weight:600;color:var(--sub)">Backup</span>
           <button id="autosaveDownloadBtn" style="border:none;background:none;cursor:pointer;font-size:12px;padding:0;color:var(--brand);font-weight:700;line-height:1">⬇</button>
         </div>
-        <!-- v5.115: estado de la nube -->
+        <!-- v5.116: estado de la nube -->
         <div id="nubeBadge" onclick="nubeAbrirConfig()" title="Nube (Supabase): clic para configurar o ver el estado" style="display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.05);border:1px solid var(--border);border-radius:9px;padding:5px 10px;cursor:pointer;color:var(--sub);font-size:11px;font-weight:600"><span style="font-size:12px;line-height:1">☁</span><span id="nubeBadgeTxt">—</span></div>
         <button class="btn btn-green btn-sm" onclick="window.exportChinaTrip && exportChinaTrip()" title="Descarga UN SOLO HTML con fotos, precios RMB, cubicaje, cadena completa, ganadores y lentos — para llevar a China (funciona sin internet)">🇨🇳 Viaje China</button>
         <button class="btn btn-brand btn-sm" onclick="runVerification()">✓ Verificar</button>
@@ -1639,7 +1639,7 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
         </div>
       </div>
 
-      <!-- ═══ v5.115: NUBE (Supabase) — sincronización sin fotos ═══ -->
+      <!-- ═══ v5.116: NUBE (Supabase) — sincronización sin fotos ═══ -->
       <div class="card" id="nubeHubCard" style="margin-bottom:14px;border:2px solid var(--border);display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
         <div style="font-size:28px;line-height:1;">☁️</div>
         <div style="flex:1;min-width:180px;">
@@ -2191,11 +2191,11 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
       <div class="footnote" id="chinaCount"></div>
     </div>
 
-    <!-- DISTRIBUIDOR DE CONTENEDORES TAB (v5.115: herramienta completa integrada) -->
+    <!-- DISTRIBUIDOR DE CONTENEDORES TAB (v5.116: herramienta completa integrada) -->
     <div id="tabDistribuidor" class="section">
       <div class="section-title" style="margin-top:0;">🚢 Distribuidor Inteligente de Contenedores</div>
       <div class="section-sub" style="margin-bottom:12px;">
-        Toma la <b>orden lista para China</b> directamente de TORI (con fotos), la reparte con límites inteligentes por descripción, y descarga el Excel de proveedores por contenedor. Cualquier cambio en Parámetros, Inteligencia o Mercancía Nueva <b>recalcula al instante</b>. <b>v5.115:</b> cruza en vivo cada referencia con <b>toda la cadena</b> (Stock tienda · San Benito · En camino · Fábrica) y con las <b>ventas históricas del macro</b>: lo 🚨 agotado en toda la cadena y lo más vendido va con máxima prioridad; lo 🟡 con cobertura parcial cede su cupo primero.
+        Toma la <b>orden lista para China</b> directamente de TORI (con fotos), la reparte con límites inteligentes por descripción, y descarga el Excel de proveedores por contenedor. Cualquier cambio en Parámetros, Inteligencia o Mercancía Nueva <b>recalcula al instante</b>. <b>v5.116:</b> cruza en vivo cada referencia con <b>toda la cadena</b> (Stock tienda · San Benito · En camino · Fábrica) y con las <b>ventas históricas del macro</b>: lo 🚨 agotado en toda la cadena y lo más vendido va con máxima prioridad; lo 🟡 con cobertura parcial cede su cupo primero.
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
@@ -2300,7 +2300,7 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
     <div id="tabHerramientas" class="section" style="display:none!important"></div>
 
     <!-- PARAMS TAB -->
-    <!-- PRODUCCION CHINA TAB (v5.115) -->
+    <!-- PRODUCCION CHINA TAB (v5.116) -->
     <div id="tabProdChina" class="section">
       <div id="pcTabRoot"></div>
     </div>
@@ -2440,7 +2440,7 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
 </div>
 
 <button id="scrollTop" class="scrolltop hidden" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Subir">↑</button>
-<!-- v5.115: el visor de foto grande ya NO vive aquí — es global (ver zona de overlays) -->
+<!-- v5.116: el visor de foto grande ya NO vive aquí — es global (ver zona de overlays) -->
 
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
   <div class="modalcard">
@@ -2709,7 +2709,7 @@ body[data-theme="dark"].pi2-shell .favbtn{background:rgba(40,40,42,.85)}
     <div id="enCaminoModalBody"></div>
   </div>
 </div>
-<!-- v5.115: VISOR DE FOTO GRANDE GLOBAL — antes estaba dentro de la pantalla PI2 y era
+<!-- v5.116: VISOR DE FOTO GRANDE GLOBAL — antes estaba dentro de la pantalla PI2 y era
      invisible desde el Motor (clic en foto "no hacía nada" en Orden de Compra/Repetidos/China) -->
 <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()"><img id="lightboxImg" src="" alt=""></div>
 <div id="toast" class="toast"></div>
@@ -2845,13 +2845,13 @@ function loadParamsSaved() {
    por eso el tipo de cambio NUNCA se guardaba. */
 function saveToriParams() {
   const p = getParams();
-  TORI.params = p; // v5.115: la memoria y el disco quedan iguales — antes el backup
+  TORI.params = p; // v5.116: la memoria y el disco quedan iguales — antes el backup
                    // llevaba parámetros viejos en la sección liquidador y nuevos en motor
   try { localStorage.setItem('tori_params', JSON.stringify(p)); } catch(e) {}
   if(typeof triggerAutosave==='function') triggerAutosave('liq-params');
   return p;
 }
-/* v5.115: TRM y flete son pesos ENTEROS. El usuario teclea con puntos de miles
+/* v5.116: TRM y flete son pesos ENTEROS. El usuario teclea con puntos de miles
    ("1.540.000") y el input numérico lo dejaba pasar como decimal (parseFloat
    → 1.54): se "comían" los ceros y los costos quedaban absurdos (incidente
    PRAGA-139, flete guardado como $154). En estos campos TODO punto o coma es
@@ -2911,7 +2911,7 @@ window.addEventListener('beforeunload', _liqFlushPendingSaves);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') _liqFlushPendingSaves(); });
 
 /* Programa guardado de la factura activa + resincroniza catálogo/KPIs (debounced) */
-/* v5.115: aviso FUERTE si un parámetro quedó a medias (incidente flete $154:
+/* v5.116: aviso FUERTE si un parámetro quedó a medias (incidente flete $154:
    teclear "154...", cambiar de factura sin terminar, y el valor parcial se
    confirmaba en silencio). No cambia ningún valor — solo avisa en rojo. */
 function _liqAvisarParamsSospechosos(fac) {
@@ -2927,7 +2927,7 @@ function _liqAvisarParamsSospechosos(fac) {
 function _liqScheduleFacSave(fac, motivo) {
   clearTimeout(_liqFacSaveTimer);
   _liqFacSaveTimer = setTimeout(() => {
-    // v5.115: si el usuario SIGUE escribiendo en un parámetro, esperar al blur —
+    // v5.116: si el usuario SIGUE escribiendo en un parámetro, esperar al blur —
     // no persistir valores a medias mientras teclea (incidente flete $154)
     const ae = document.activeElement;
     if (ae && ae.classList && ae.classList.contains('param-input')) {
@@ -3157,7 +3157,7 @@ function getSanBenitoMap() {
   if (_sbMapCache) return _sbMapCache;
   const map = new Map();
   const items = (TORI.sanBenito && TORI.sanBenito.items) || {};
-  // v5.115: por PRODUCTO — 225-96 y 225-96/Q168 suman en una sola llave
+  // v5.116: por PRODUCTO — 225-96 y 225-96/Q168 suman en una sola llave
   for (const k of Object.keys(items)) {
     const kc = toriRefKey(k);
     const v = Number(items[k]) || 0;
@@ -3180,7 +3180,7 @@ function getSanBenitoValor() {
   for (const fac of TORI.facturas) {
     const fp = fac.params || getParams();
     for (const r of fac.rows) {
-      const k = toriRefKey(String(r.ARTICULO || ''));   // v5.115: por producto
+      const k = toriRefKey(String(r.ARTICULO || ''));   // v5.116: por producto
       if (!k || costMap.has(k)) continue;
       const c = calcPVP(r.PRECIO, r.TOTAL_CBM, r.CANTIDAD_TOTAL, fp, r.GANANCIA);
       costMap.set(k, c.ctU);
@@ -3197,7 +3197,7 @@ window.getSanBenitoValor = getSanBenitoValor;
 
 /* ═══ v5.33: FOTOS POR CÓDIGO (cruce con el Liquidador) para la orden China ═══ */
 let _fotoMapCache = null;
-function _fotoInvalidate() { _fotoMapCache = null; _pcEmpCacheMap = null; }   // v5.115: empaque de facturas va junto
+function _fotoInvalidate() { _fotoMapCache = null; _pcEmpCacheMap = null; }   // v5.116: empaque de facturas va junto
 function _getFotoMap() {
   if (_fotoMapCache) return _fotoMapCache;
   const m = new Map();
@@ -3206,7 +3206,7 @@ function _getFotoMap() {
       if (!r.FOTO || !r.ARTICULO) continue;
       const k = norm(String(r.ARTICULO));
       if (!m.has(k)) m.set(k, r.FOTO);
-      const kc = toriRefKey(r.ARTICULO);              // v5.115: la foto del gemelo sirve al producto
+      const kc = toriRefKey(r.ARTICULO);              // v5.116: la foto del gemelo sirve al producto
       if (kc !== k && !m.has('\u0001' + kc)) m.set('\u0001' + kc, r.FOTO);
     }
   }
@@ -3228,7 +3228,7 @@ window.toriZoomFotoCod = function(codigo) {
   if (lb && im) { im.src = f; lb.classList.remove('hidden'); }
 };
 
-/* ═══ v5.115: toriPrompt — reemplazo de window.prompt() ═══
+/* ═══ v5.116: toriPrompt — reemplazo de window.prompt() ═══
    TORI.exe (Electron) NO soporta prompt(): lanzaba "Uncaught Error: prompt() is
    not supported" y bloqueaba vetar refs, renombrar pedidos/contenedores, agregar
    referencias y las notas de PI2. Esta ventana propia funciona igual en el .exe
@@ -3412,11 +3412,10 @@ function renderSanBenitoStatus() {
     <span>🏬</span>
     <span style="flex:1;min-width:200px"><b>${Object.keys(sb.items).length.toLocaleString('es-CO')}</b> referencias en bodega · ${esc(sb.fileName||'')} · ${esc(sb.fecha||'')}</span>
     <button id="sbTrasladoBtn" onclick="exportTrasladoSanBenito()" title="Cruza San Benito contra el stock principal: qué traer (sin stock), qué evaluar y qué no traer — con foto, precio sugerido y contenedor" style="background:rgba(52,199,89,.1);color:#1e8e3e;border:1px solid rgba(52,199,89,.4);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">⬇ Excel traslado (FOTOS)</button>
-    <button id="sbMedidasBtn" onclick="abrirCompletarMedidas()" title="Sube la(s) factura(s) del Liquidador y TORI les agrega SOLO la medida de las cajas (largo × ancho × alto). No cambia precios, flete, dólar ni fotos." style="background:rgba(0,122,255,.08);color:#0a62c2;border:1px solid rgba(0,122,255,.35);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">📐 Completar medidas</button>
   </div>`;
 }
 
-/* ═══ v5.115: EXCEL DE TRASLADOS SAN BENITO → TIENDA ═══
+/* ═══ v5.116: EXCEL DE TRASLADOS SAN BENITO → TIENDA ═══
    Cruza lo que hay en Bodega San Benito contra el stock principal del macro.
    La decisión de negocio: traer lo que NO hay en stock, no arriesgarse a llevar
    lo que sí hay. Con foto, precio sugerido y contenedor para decidir con todo. */
@@ -3429,20 +3428,20 @@ async function exportTrasladoSanBenito() {
     // Stock principal + datos por referencia (del macro clasificado)
     const stockMap = new Map();
     for (const r of (TORI.classified || [])) {
-      stockMap.set(toriRefKey(r.codigo), r);   // v5.115: por producto
+      stockMap.set(toriRefKey(r.codigo), r);   // v5.116: por producto
     }
     // Precio sugerido (base de costos del Liquidador)
     let costDB = {};
     try { costDB = JSON.parse(localStorage.getItem('praga_cost_db_v1') || '{}'); } catch(e) {}
 
-    // v5.115: empaque por CASCADA (macro → base de cubicaje → facturas del Liquidador).
+    // v5.116: empaque por CASCADA (macro → base de cubicaje → facturas del Liquidador).
     // Antes solo se miraba el macro, que trae und/caja vacía o en 0 en muchas refs
     // (macro real: 1.235 de 3.607) → "Unid. por caja" y "Cajas en SB" salían vacías.
     if (typeof _pcEmpCacheMap !== 'undefined') _pcEmpCacheMap = null;   // facturas recién subidas
     const empCtx = (typeof _pcEmpCtx === 'function') ? _pcEmpCtx() : null;
     // Armar filas con la decisión
     const filas = [];
-    // v5.115: una fila por PRODUCTO (225-96 y 225-96/Q168 en bodega suman)
+    // v5.116: una fila por PRODUCTO (225-96 y 225-96/Q168 en bodega suman)
     const sbProd = getSanBenitoMap();
     for (const k of sbProd.keys()) {
       const unds = Math.round(sbProd.get(k) || 0);
@@ -3454,11 +3453,11 @@ async function exportTrasladoSanBenito() {
       if (saldo <= 0) { decision = 'TRAER — SIN STOCK EN TIENDA'; prioridad = 0; }
       else if (saldo <= 10) { decision = 'EVALUAR — STOCK BAJO (' + saldo + ' unds)'; prioridad = 1; }
       else { decision = 'NO TRAER — HAY ' + saldo.toLocaleString('es-CO') + ' UNDS EN STOCK'; prioridad = 2; }
-      // v5.115: unidades por caja (del macro) y cuántas cajas hay en San Benito
-      var uEmp = null, empa = null;
-      if (empCtx) { try { empa = _pcEmpaqueDe(k, r, empCtx); uEmp = empa.unidCaja; } catch(e) { uEmp = null; empa = null; } }
+      // v5.116: unidades por caja (del macro) y cuántas cajas hay en San Benito
+      var uEmp = null;
+      if (empCtx) { try { uEmp = _pcEmpaqueDe(k, r, empCtx).unidCaja; } catch(e) { uEmp = null; } }
       if (!(uEmp > 0)) uEmp = (r && Number(r.unidEmpaque) > 0) ? Number(r.unidEmpaque) : null;   // 0 no es dato
-      // v5.115: 2 decimales — con 1 decimal, 24 unds en cajas de 500 salía "0 cajas"
+      // v5.116: 2 decimales — con 1 decimal, 24 unds en cajas de 500 salía "0 cajas"
       var cajasSB = (uEmp && uEmp > 0) ? Math.round((unds / uEmp) * 100) / 100 : null;
       filas.push({
         codigo: r ? r.codigo : k.toUpperCase(),
@@ -3467,10 +3466,6 @@ async function exportTrasladoSanBenito() {
         sanBenito: unds,
         unidEmpaque: uEmp,
         cajasSB: cajasSB,
-        // v5.115: medida de la caja y m³ — para planear el camión del traslado
-        medida: empa && empa.medida ? _medidaCajaTxt(empa.medida) : '',
-        m3Caja: empa && empa.cubCaja > 0 ? Math.round(empa.cubCaja * 10000) / 10000 : null,
-        m3SB: (empa && empa.cubCaja > 0 && cajasSB != null) ? Math.round(cajasSB * empa.cubCaja * 1000) / 1000 : null,
         saldo: saldo,
         decision, prioridad,
         precioSugerido: ps,
@@ -3487,18 +3482,17 @@ async function exportTrasladoSanBenito() {
     const ExcelJS = await _loadExcelJS();
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('Traslado San Benito');
-    ws.columns = [{width:12},{width:14},{width:34},{width:20},{width:14},{width:12},{width:12},{width:18},{width:11},{width:11},{width:14},{width:38},{width:15},{width:14},{width:10}];
-    const hdr = ws.addRow(['Foto','Referencia','Nombre','Categoría','En San Benito (unds)','Unid. por caja','Cajas en SB','Medida caja (cm) L × A × H','m³ por caja','m³ en SB','En stock tienda (unds)','DECISIÓN','Precio sugerido (COP)','Contenedor','Días venta']);
-    const COL_DEC = 12;   // v5.115: DECISIÓN se corrió 3 columnas (medida, m³/caja, m³ en SB)
+    ws.columns = [{width:12},{width:14},{width:34},{width:20},{width:14},{width:12},{width:12},{width:14},{width:38},{width:15},{width:14},{width:10}];
+    const hdr = ws.addRow(['Foto','Referencia','Nombre','Categoría','En San Benito (unds)','Unid. por caja','Cajas en SB','En stock tienda (unds)','DECISIÓN','Precio sugerido (COP)','Contenedor','Días venta']);
     hdr.font = { bold: true };
     const FILLS = { 0: 'FFD5F2DC', 1: 'FFFFF3CC', 2: 'FFF9D6D3' }; // verde / amarillo / rojo suaves
     let conFoto = 0, done = 0;
     for (let i = 0; i < filas.length; i++) {
       const f = filas[i];
       const rowIdx = i + 2;
-      ws.addRow(['', f.codigo, f.nombre, f.categoria, f.sanBenito, f.unidEmpaque != null ? f.unidEmpaque : '', f.cajasSB != null ? f.cajasSB : '', f.medida || '', f.m3Caja != null ? f.m3Caja : '', f.m3SB != null ? f.m3SB : '', f.saldo, f.decision, f.precioSugerido != null ? f.precioSugerido : '', f.contenedor, f.dias != null ? f.dias : '']);
-      ws.getCell(rowIdx, COL_DEC).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: FILLS[f.prioridad] } };
-      ws.getCell(rowIdx, COL_DEC).font = { bold: f.prioridad === 0 };
+      ws.addRow(['', f.codigo, f.nombre, f.categoria, f.sanBenito, f.unidEmpaque != null ? f.unidEmpaque : '', f.cajasSB != null ? f.cajasSB : '', f.saldo, f.decision, f.precioSugerido != null ? f.precioSugerido : '', f.contenedor, f.dias != null ? f.dias : '']);
+      ws.getCell(rowIdx, 9).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: FILLS[f.prioridad] } };
+      ws.getCell(rowIdx, 9).font = { bold: f.prioridad === 0 };
       const foto = (typeof window.getFotoByCodigo === 'function') ? window.getFotoByCodigo(f.codigo) : null;
       if (foto) {
         try {
@@ -3520,12 +3514,6 @@ async function exportTrasladoSanBenito() {
         await new Promise(res => setTimeout(res, 0));
       }
     }
-    // v5.115: formato de lectura (es-CO lo pone Excel) + fila de TOTAL de m³ para el camión
-    ws.getColumn(9).numFmt = '0.0000'; ws.getColumn(10).numFmt = '0.000';
-    const totM3 = filas.reduce((s, f) => s + (f.m3SB || 0), 0);
-    const totRow = ws.addRow(['', 'TOTAL', '', '', filas.reduce((s, f) => s + (f.sanBenito || 0), 0), '', Math.round(filas.reduce((s, f) => s + (f.cajasSB || 0), 0) * 100) / 100, '', '', Math.round(totM3 * 1000) / 1000]);
-    totRow.font = { bold: true };
-    const sinMedida = filas.filter(f => !f.medida).length;
     const buf = await wb.xlsx.writeBuffer();
     const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const url = URL.createObjectURL(blob);
@@ -3534,9 +3522,7 @@ async function exportTrasladoSanBenito() {
     a.download = 'traslado_san_benito_' + new Date().toISOString().slice(0,10) + '.xlsx';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('✓ Traslado: ' + nTraer + ' TRAER (sin stock) · ' + nEval + ' evaluar · ' + nNo + ' no traer · ' + conFoto + ' fotos · ' +
-      totM3.toLocaleString('es-CO', { maximumFractionDigits: 2 }) + ' m³' +
-      (sinMedida ? ' · ' + sinMedida.toLocaleString('es-CO') + ' refs sin medida de caja (📐 Completar medidas con su factura)' : ''), 'green');
+    toast('✓ Traslado: ' + nTraer + ' TRAER (sin stock) · ' + nEval + ' evaluar · ' + nNo + ' no traer · ' + conFoto + ' fotos', 'green');
   } catch(e) {
     toast('⚠ ' + e.message, 'red');
     window.diag && window.diag('exportTrasladoSanBenito: ' + e.message, e);
@@ -3546,53 +3532,6 @@ async function exportTrasladoSanBenito() {
 }
 window.exportTrasladoSanBenito = exportTrasladoSanBenito;
 
-/* v5.115: 📐 COMPLETAR MEDIDAS — las facturas cargadas antes de v5.115 no guardaron la medida
-   de la caja. Volver a subirlas las REEMPLAZA (y les pone el flete/dólar de hoy), así que este
-   botón lee la factura y SOLO le pone CAJA_L/A/H a las filas que ya existen. Nada más cambia. */
-async function completarMedidasCajas(files) {
-  if (!files || !files.length) return;
-  if (typeof window.__nubeEsOnline === 'function' && window.__nubeEsOnline()) { toast('📐 Completar medidas solo se hace en el PC de la oficina', 'red'); return; }
-  showProgress('Leyendo medidas de cajas…');
-  let nFac = 0, nFilas = 0; const noCargadas = [], sinMedida = [];
-  try {
-    for (const file of Array.from(files)) {
-      let fac;
-      try { fac = await parseInvoiceFile(file); } catch(e) { noCargadas.push(file.name + ' (' + e.message + ')'); continue; }
-      let dest = (TORI.facturas || []).find(x => x.name === fac.name);
-      if (!dest && typeof window._nubeMismaFactura === 'function') dest = (TORI.facturas || []).find(x => window._nubeMismaFactura(x, fac));
-      if (!dest) { noCargadas.push(file.name); continue; }
-      const med = new Map();
-      for (const r of fac.rows) if (r.CAJA_L > 0) med.set(norm(String(r.ARTICULO)), r);
-      if (!med.size) { sinMedida.push(file.name); continue; }
-      let n = 0;
-      for (const r of dest.rows || []) {
-        const m = med.get(norm(String(r.ARTICULO || '')));
-        if (!m) continue;
-        if (r.CAJA_L === m.CAJA_L && r.CAJA_A === m.CAJA_A && r.CAJA_H === m.CAJA_H) continue;
-        r.CAJA_L = m.CAJA_L; r.CAJA_A = m.CAJA_A; r.CAJA_H = m.CAJA_H; n++;
-      }
-      if (n) { nFac++; nFilas += n; }
-    }
-    if (nFilas) {
-      if (typeof _pcEmpCacheMap !== 'undefined') _pcEmpCacheMap = null;
-      await saveFacturasToStorage();
-      if (typeof triggerAutosave === 'function') triggerAutosave('medidas-cajas');
-    }
-  } finally { hideProgress(); }
-  let msg = nFilas ? '📐 Medidas de caja guardadas: ' + nFilas.toLocaleString('es-CO') + ' referencias en ' + nFac + ' factura(s)' : '📐 No se agregó ninguna medida nueva';
-  if (sinMedida.length) msg += ' · sin columna de medida: ' + sinMedida.join(', ');
-  if (noCargadas.length) msg += ' · no está cargada en el Liquidador: ' + noCargadas.join(', ');
-  toast(msg, nFilas ? 'green' : 'red');
-}
-window.completarMedidasCajas = completarMedidasCajas;
-function abrirCompletarMedidas() {
-  const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = '.xlsx,.xls'; inp.multiple = true;
-  inp.onchange = () => completarMedidasCajas(inp.files);
-  inp.click();
-}
-window.abrirCompletarMedidas = abrirCompletarMedidas;
-
 /* ═══ v5.38: PRODUCCIÓN CHINA — lo que se está FABRICANDO tampoco se puede volver a ordenar ═══
    Varios documentos a la vez (uno por pedido/fábrica). Cada uno se BORRA con un clic cuando la
    fábrica despacha: en ese momento el Liquidador marca el contenedor EN CAMINO y no hay doble conteo.
@@ -3601,7 +3540,7 @@ let _pcMapCache = null;
 function _pcInvalidate() { _pcMapCache = null; }
 
 function _pcSelfHeal() {
-  // v5.115: documentos del Distribuidor con items en 0 (bug de columna fija) se
+  // v5.116: documentos del Distribuidor con items en 0 (bug de columna fija) se
   // reconstruyen solos desde sus filas completas. Los subidos como archivo con
   // 0 unidades se marcan para re-subir (no se puede inventar la cantidad).
   let healed = 0;
@@ -3624,7 +3563,7 @@ function _pcSelfHeal() {
   if (healed > 0) {
     _pcMapCache = null;
     saveProdChina();
-    console.log('[TORI v5.115] Producción China: ' + healed + ' documento(s) reparados (unidades reconstruidas desde sus filas)');
+    console.log('[TORI v5.116] Producción China: ' + healed + ' documento(s) reparados (unidades reconstruidas desde sus filas)');
   }
 }
 
@@ -3635,7 +3574,7 @@ function getProdChinaMap() {
   for (const doc of (TORI.prodChina || [])) {
     const items = (doc && doc.items) || {};
     for (const k0 of Object.keys(items)) {
-      const k = toriRefKey(k0);                      // v5.115: por producto
+      const k = toriRefKey(k0);                      // v5.116: por producto
       let e = map.get(k);
       if (!e) { e = { unidades: 0, docs: [] }; map.set(k, e); }
       e.unidades += items[k0] || 0;
@@ -3661,7 +3600,7 @@ async function parseProdChinaFile(file) {
       try {
         const wb = XLSX.read(e.target.result, { type: 'array' });
         const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
-        // v5.115: las columnas se detectan por ENCABEZADO, no por posición fija.
+        // v5.116: las columnas se detectan por ENCABEZADO, no por posición fija.
         // Antes, si el archivo tenía una columna de más o de menos, las unidades
         // se leían de una celda vacía y quedaban en 0 — refs sin cantidades.
         let chinaFmt = false, colRef = 0, colCant = 1, headerRowIdx = -1;
@@ -3749,14 +3688,14 @@ async function borrarProdChinaDoc(id) {
   updateAfterLoad();
   if (typeof window.__motorRefresh === 'function') { try { window.__motorRefresh(); } catch(e) {} }
   renderProdChinaStatus();
-  // v5.115: sinergia con el Distribuidor — si la factura venía de allá, el contenedor
+  // v5.116: sinergia con el Distribuidor — si la factura venía de allá, el contenedor
   // vuelve a mostrar el botón "Enviar a Producción China" al instante.
   if (window.DIST && typeof DIST.refreshSent === 'function') { try { DIST.refreshSent(); } catch(e) {} }
   toast('🗑 "' + doc.fileName + '" borrado de Producción China — sus referencias vuelven a la orden' + (doc.origen === 'DISTRIBUIDOR' ? ' y el contenedor se puede reenviar desde el Distribuidor' : ''), 'green');
 }
 window.borrarProdChinaDoc = borrarProdChinaDoc;
 
-/* ═══ v5.115: EDITOR DE PEDIDOS DE PRODUCCIÓN CHINA ═══
+/* ═══ v5.116: EDITOR DE PEDIDOS DE PRODUCCIÓN CHINA ═══
    La vida real cambia los pedidos: la fábrica avisa que no puede entregar todo,
    llega el número de contenedor, hay que sacar o meter referencias. Todo eso se
    hace AQUÍ, sin tocar el Excel a mano:
@@ -3771,7 +3710,7 @@ function _pcChinaDB() {
   catch(e) { return {}; }
 }
 
-/* ═══ v5.115: EMPAQUE de una referencia — el dato ya NO vive aislado.
+/* ═══ v5.116: EMPAQUE de una referencia — el dato ya NO vive aislado.
    Cascada: macro vigente → base de cubicaje del Motor (alimentada por el
    Liquidador) → las FACTURAS del Liquidador directamente (QTY_CTN und/caja,
    TOTAL_CBM/CTNS cubicaje por caja). Reporte 313-147 de Andrés. ═══ */
@@ -3788,15 +3727,12 @@ function _pcEmpaqueMap() {
       const cbmTot = parseFloat(r.TOTAL_CBM) || 0;
       const cubCaja = (ctns > 0 && cbmTot > 0) ? Math.round(cbmTot / ctns * 10000) / 10000 : 0;
       const precioFac = parseFloat(r.PRECIO) || 0;
-      const medida = (r.CAJA_L > 0 && r.CAJA_A > 0 && r.CAJA_H > 0) ? { l: r.CAJA_L, a: r.CAJA_A, h: r.CAJA_H } : null;   // v5.115
-      if (!undCaja && !cubCaja && !precioFac && !medida) continue;
-      const prevE = m.get(k);
+      if (!undCaja && !cubCaja && !precioFac) continue;
       // la ÚLTIMA factura que trae la ref gana (recorrido en orden de carga)
       // se guarda también la factura de ORIGEN (para el Excel de China) y el
       // precio ¥ (caso yugin 147: el precio estaba SOLO en el Liquidador)
-      m.set(k, { unidCaja: undCaja || null, cubCaja: cubCaja || null, precio: precioFac || null, fac: f.name || '',
-                 medida: medida || (prevE && prevE.medida) || null });   // v5.115: una factura sin medida no borra la de otra
-      const kc = toriRefKey(r.ARTICULO);           // v5.115: el dato del gemelo sirve al producto
+      m.set(k, { unidCaja: undCaja || null, cubCaja: cubCaja || null, precio: precioFac || null, fac: f.name || '' });
+      const kc = toriRefKey(r.ARTICULO);           // v5.116: el dato del gemelo sirve al producto
       if (kc !== k && !m.has(kc)) m.set('\u0001' + kc, m.get(k));
     }
   }
@@ -3817,13 +3753,13 @@ function _pcEmpaqueDe(k, mr, ctx) {
   let unidCaja = mr ? val(mr.unidEmpaque) : null;
   let cubCaja = mr ? val(mr.cubicaje) : null;
   if (unidCaja == null || cubCaja == null) {
-    const cdb = toriDBGet(ctx.cubDB, k);   // v5.115: reconoce gemelos
+    const cdb = toriDBGet(ctx.cubDB, k);   // v5.116: reconoce gemelos
     if (cdb) {
       if (unidCaja == null) unidCaja = val(cdb.unidEmpaque);
       if (cubCaja == null) cubCaja = val(cdb.cubicaje);
     }
   }
-  let contFac = '', precioFac = null, medida = null;
+  let contFac = '', precioFac = null;
   {
     const e = ctx.empMap.get(k) || ctx.empMap.get(toriRefKey(k)) || ctx.empMap.get('\u0001' + toriRefKey(k));
     if (e) {
@@ -3831,12 +3767,9 @@ function _pcEmpaqueDe(k, mr, ctx) {
       if (cubCaja == null) cubCaja = val(e.cubCaja);
       precioFac = val(e.precio);
       contFac = e.fac || '';
-      medida = e.medida || null;
     }
   }
-  // v5.115: sin cubicaje en ninguna fuente pero con medida → m³ = L×A×H / 1.000.000
-  if (cubCaja == null && medida) cubCaja = Math.round(medida.l * medida.a * medida.h / 1e6 * 10000) / 10000;
-  return { unidCaja: unidCaja, cubCaja: cubCaja, contFac: contFac, precioFac: precioFac, medida: medida };
+  return { unidCaja: unidCaja, cubCaja: cubCaja, contFac: contFac, precioFac: precioFac };
 }
 
 function _pcMacroMap() {
@@ -3844,7 +3777,7 @@ function _pcMacroMap() {
   const fuentes = [TORI.classified || [], (window.STATE && window.STATE.rows) || []];
   for (const rows of fuentes) for (const r of rows) {
     if (!r || !r.codigo) continue;
-    const k = toriRefKey(r.codigo);               // v5.115: por producto
+    const k = toriRefKey(r.codigo);               // v5.116: por producto
     if (!k) continue;
     if (!m.has(k)) { m.set(k, r); continue; }
     // el Motor (bloque 1) sí calcula la categoría — se anexa a la fila del bloque 0
@@ -3859,8 +3792,8 @@ function _pcMacroMap() {
    desde el macro (nombre, unid/caja, cubicaje) y la base China (desc CN, precio RMB, proveedor). */
 function _pcBuildRow(k, unidades, macro, china, emp) {
   const mr = macro ? macro.get(k) : null;
-  const ch = china ? toriDBGet(china, k) : null;   // v5.115: reconoce gemelos
-  const empa = _pcEmpaqueDe(k, mr, emp);   // v5.115: macro → base cubicaje → facturas
+  const ch = china ? toriDBGet(china, k) : null;   // v5.116: reconoce gemelos
+  const empa = _pcEmpaqueDe(k, mr, emp);   // v5.116: macro → base cubicaje → facturas
   const unidCaja = empa.unidCaja != null ? empa.unidCaja : '';
   const cubCaja = empa.cubCaja != null ? empa.cubCaja : null;
   const u = parseFloat(unidades) || 0;
@@ -3882,7 +3815,7 @@ function _pcBuildRow(k, unidades, macro, china, emp) {
     tier: (mr && mr.tier) || '',
     dias: (mr && mr.dias != null && mr.dias !== '') ? mr.dias : ((mr && mr.diasRaw != null && mr.diasRaw !== '') ? mr.diasRaw : ''),
     tipo: (mr && mr.categoria) || '',
-    contOrigen: (mr && mr.contenedor) ? String(mr.contenedor) : (empa.contFac || ''),   // v5.115: para el Excel de China
+    contOrigen: (mr && mr.contenedor) ? String(mr.contenedor) : (empa.contFac || ''),   // v5.116: para el Excel de China
     isNew: false
   };
 }
@@ -3967,7 +3900,7 @@ window.__pcQuitarRef = async function(docId, refKey) {
   if (!(await window.toriConfirm('↩ Devolver ' + row.ref + ' a la Orden Sugerida\n\nSale de "' + (doc.fileName || '') + '" (la fábrica no la va a producir en este pedido) y vuelve a aparecer para ordenar.\n\n¿Confirmas?'))) return;
   doc.rows = doc.rows.filter(r => norm(r.ref) !== refKey);
   _pcRecalcDoc(doc);
-  // v5.115: bóveda al instante + detalle al instante; el recálculo COMPLETO del
+  // v5.116: bóveda al instante + detalle al instante; el recálculo COMPLETO del
   // Motor se agrupa (350ms tras el último clic) — devolver N refs = 1 recálculo
   await _pcCommit(true);
   renderProdChinaStatus();
@@ -3991,7 +3924,7 @@ window.__pcVetarRef = async function(docId, refKey) {
   try { localStorage.setItem('praga_no_traer_v1', JSON.stringify(ntdb)); }
   catch(e) { window.diag && window.diag('NO TRAER: no se pudo guardar', e); }
   if (typeof triggerAutosave === 'function') triggerAutosave('no-traer');
-  await _pcCommit(true);   // v5.115: agrupado, como ↩
+  await _pcCommit(true);   // v5.116: agrupado, como ↩
   renderProdChinaStatus();
   toast('🚫 ' + row.ref + ' vetada — salió del pedido y NO se vuelve a sugerir', 'green');
 };
@@ -4017,7 +3950,7 @@ window.__pcSetUnidades = async function(docId, refKey, val) {
   }
   if (row.precio !== '' && row.precio != null && !isNaN(Number(row.precio))) row.valor = u * Number(row.precio);
   _pcRecalcDoc(doc);
-  await _pcCommit(true);   // v5.115: agrupado, como ↩
+  await _pcCommit(true);   // v5.116: agrupado, como ↩
   renderProdChinaStatus();
   toast('✓ ' + row.ref + ': ' + u.toLocaleString('es-CO') + ' unidades en "' + (doc.fileName || '') + '"', 'green');
 };
@@ -4054,13 +3987,13 @@ window.__pcSetCajas = async function(docId, refKey, val) {
   if (row.cubCaja != null && row.cubCaja !== '' && parseFloat(row.cubCaja) > 0) row.cubTotal = Math.round(cj * parseFloat(row.cubCaja) * 100) / 100;
   if (row.precio !== '' && row.precio != null && !isNaN(Number(row.precio))) row.valor = row.unidades * Number(row.precio);
   _pcRecalcDoc(doc);
-  await _pcCommit(true);   // v5.115: agrupado, como ↩
+  await _pcCommit(true);   // v5.116: agrupado, como ↩
   renderProdChinaStatus();
   toast('✓ ' + row.ref + ': ' + cj.toLocaleString('es-CO') + ' cajas × ' + und.toLocaleString('es-CO') + ' und/caja = ' + row.unidades.toLocaleString('es-CO') + ' unidades', 'green');
 };
 
 window.__pcBuscarRef = function(docId, ui) {
-  const pre = ui === 'tab' ? 'pcTabAdd' : 'pcAdd';   // v5.115: mismo buscador en tarjeta y pestaña
+  const pre = ui === 'tab' ? 'pcTabAdd' : 'pcAdd';   // v5.116: mismo buscador en tarjeta y pestaña
   const inp = document.getElementById(pre + 'Inp_' + docId);
   const res = document.getElementById(pre + 'Res_' + docId);
   if (!inp || !res) return;
@@ -4184,7 +4117,7 @@ window.__pcElegirNuevo = async function(codigo, unids) {
   const ov = document.getElementById('pcElegirOverlay');
   if (ov) ov.remove();
   await _pcCommit();
-  // v5.115: si se creó desde la pestaña del Motor (sin referencia), se abre de una vez
+  // v5.116: si se creó desde la pestaña del Motor (sin referencia), se abre de una vez
   if (!codigo && document.getElementById('pcTabRoot')) { window._pcTabSel = doc.id; if (typeof window.renderProdChinaTab === 'function') renderProdChinaTab(); }
   if (codigo) window.__pcAddPick(doc.id, codigo, unids);
 };
@@ -4291,7 +4224,7 @@ window.__pcAddLote = async function(docId) {
   toast('\ud83c\udfed ' + (nNew + nSum).toLocaleString('es-CO') + ' refs \u2192 "' + (doc.fileName || '') + '" \u2014 salen de la Orden Sugerida' + (nSum ? ' (' + nSum + ' ya estaban: unidades sumadas)' : '') + (sinU ? ' \u00b7 ' + sinU + ' con 0 unds: ponles la cantidad en el pedido' : ''), 'green');
 };
 
-/* v5.115: antes de generar el Excel, Tier y Días se refrescan del macro VIGENTE y los
+/* v5.116: antes de generar el Excel, Tier y Días se refrescan del macro VIGENTE y los
    huecos (nombre, desc china, precio, proveedor) se rellenan desde las bases —
    sin pisar jamás un dato que ya venía en el pedido. */
 function _pcRefrescarRows(doc) {
@@ -4300,8 +4233,8 @@ function _pcRefrescarRows(doc) {
   const emp = _pcEmpCtx();
   for (const r of doc.rows) {
     const k = norm(r.ref);
-    const mr = macro.get(k), ch = toriDBGet(china, k);   // v5.115: reconoce gemelos
-    // v5.115: empaque para el Excel — sin pisar lo que la fila ya trae (caso 313-147)
+    const mr = macro.get(k), ch = toriDBGet(china, k);   // v5.116: reconoce gemelos
+    // v5.116: empaque para el Excel — sin pisar lo que la fila ya trae (caso 313-147)
     const eEmp = _pcEmpaqueDe(k, mr, emp);
     // caso yugin 147: un 0 guardado (de versiones viejas o de un macro con la
     // celda en 0) también es HUECO — se sana con la cascada, sin pisar datos reales
@@ -4314,7 +4247,7 @@ function _pcRefrescarRows(doc) {
     if (hueco(r.precio) && eEmp.precioFac != null) r.precio = eEmp.precioFac;
     if (hueco(r.valor) && parseFloat(r.precio) > 0 && uR > 0) r.valor = uR * parseFloat(r.precio);
     if (!r.tipo && mr && mr.categoria) r.tipo = mr.categoria;
-    // v5.115: contenedor de ORIGEN para el Excel (igual que el Excel de la pestaña China)
+    // v5.116: contenedor de ORIGEN para el Excel (igual que el Excel de la pestaña China)
     if (!r.contOrigen) r.contOrigen = (mr && mr.contenedor) ? String(mr.contenedor) : (eEmp.contFac || '');
     if (mr) {
       const dias = (mr.dias != null && mr.dias !== '') ? mr.dias : mr.diasRaw;
@@ -4341,14 +4274,14 @@ window.__pcExcel = async function(id) {
   const doc = _pcDoc(id);
   if (!doc) return;
   _pcEnsureRows(doc);
-  _pcRefrescarRows(doc);   // v5.115: el Excel sale con Días/Tier vigentes, no los del día que se creó
+  _pcRefrescarRows(doc);   // v5.116: el Excel sale con Días/Tier vigentes, no los del día que se creó
   if (!doc.rows.length) { toast('⚠ Este pedido está vacío — agrégale referencias primero', 'red'); return; }
   if (window.DIST && typeof DIST.exportDoc === 'function') await DIST.exportDoc(id);
   else toast('⚠ No encuentro el módulo del Distribuidor para generar el Excel', 'red');
 };
 
 function renderProdChinaStatus() {
-  // v5.115: la pestaña 🏭 del Motor se refresca junto con la tarjeta de Importar
+  // v5.116: la pestaña 🏭 del Motor se refresca junto con la tarjeta de Importar
   if (typeof window.renderProdChinaTab === 'function') { try { window.renderProdChinaTab(); } catch(e) {} }
   const el = document.getElementById('prodChinaStatus');
   if (!el) return;
@@ -4408,7 +4341,7 @@ window.toggleProdChinaDoc = function(id){
   body.style.display = open ? 'none' : 'block';
   if (tgl) tgl.textContent = open ? '👁 Ver / editar' : '🙈 Ocultar';
 };
-/* ═══ v5.115: PESTAÑA 🏭 PRODUCCIÓN CHINA EN EL MOTOR (al lado de Parámetros) ═══
+/* ═══ v5.116: PESTAÑA 🏭 PRODUCCIÓN CHINA EN EL MOTOR (al lado de Parámetros) ═══
    Vista tipo Liquidador: lista de pedidos como tarjetas → clic para entrar al
    detalle con TODA la información y la edición completa. Usa la MISMA maquinaria
    del editor (__pc*): cualquier cambio refresca a la vez esta pestaña, la tarjeta
@@ -4418,7 +4351,7 @@ window._pcTabSel = window._pcTabSel || null;
 window.__pcTabAbrir = function(id) { window._pcTabSel = id; window._pcTabF = { texto: '', tier: null, grupo: null }; window._pcTabS = { campo: null, dir: 1 }; window._pcTabSG = { campo: null, dir: 1 }; renderProdChinaTab(); };
 window.__pcTabVolver = function() { window._pcTabSel = null; window._pcTabF = { texto: '', tier: null, grupo: null }; window._pcTabS = { campo: null, dir: 1 }; window._pcTabSG = { campo: null, dir: 1 }; renderProdChinaTab(); };
 
-/* v5.115: mover pedidos ▲▼ — Andrés acomoda las órdenes de fabricación en el orden
+/* v5.116: mover pedidos ▲▼ — Andrés acomoda las órdenes de fabricación en el orden
    que quiera. El orden del arreglo TORI.prodChina ES el orden guardado: queda en la
    bóveda al instante, viaja en el backup y se respeta en la tarjeta de Importar. */
 window.__pcTabMover = async function(id, delta) {
@@ -4437,7 +4370,7 @@ function _pcOrigenLegible(d) {
   return 'Subido como archivo';
 }
 
-/* v5.115: días de venta promedio (ponderado por unidades) de UN pedido — para la lista */
+/* v5.116: días de venta promedio (ponderado por unidades) de UN pedido — para la lista */
 function _pcDiasPromDoc(d, macroAll, china) {
   const rows = _pcRowsView(d, macroAll, china);
   const infoRef = _pcTabInfoRef(macroAll);
@@ -4455,7 +4388,7 @@ function _pcDiasPromDoc(d, macroAll, china) {
 function _pcTabLista(docs) {
   const totRefs = docs.reduce((s, d) => s + (d.nRefs || 0), 0);
   const totUnds = docs.reduce((s, d) => s + (d.nUnids || 0), 0);
-  // v5.115: el ⌀ de días de cada pedido sale del macro VIGENTE (mismos datos del detalle)
+  // v5.116: el ⌀ de días de cada pedido sale del macro VIGENTE (mismos datos del detalle)
   const macroAll = _pcMacroMap();
   const chinaAll = _pcChinaDB();
   const resumen = `<div class="card" style="background:linear-gradient(135deg,#B4530F,#C05621);color:#fff;border:none;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
@@ -4506,7 +4439,7 @@ function _pcTabLista(docs) {
 /* ═══ v5.82: FILTROS en el detalle del pedido — por referencia, descripción,
    descripción china o proveedor (buscador), por Tier (clic en los chips) y por
    grupo de descripción (clic en una fila del desglose). Todo combinable.
-   v5.115: ORDENAR con clic en los encabezados (tabla principal y desglose),
+   v5.116: ORDENAR con clic en los encabezados (tabla principal y desglose),
    flecha ▲▼ y clic de nuevo para invertir. ═══ */
 function _pcTabLimites() {
   const limites = { 'BOLSO': 12, 'BILLETERA': 12, 'CORREA': 12, 'RIÑONERA': 12, 'CORTINA DE BAÑO': 20 };
@@ -4529,7 +4462,7 @@ function _pcTabInfoRef(macroAll) {
       : ((mr && mr.diasRaw != null && mr.diasRaw !== '') ? mr.diasRaw
       : ((r.dias != null && r.dias !== '') ? r.dias : null));
     dias = (dias == null || isNaN(parseFloat(dias))) ? null : Math.round(parseFloat(dias));
-    // v5.115: empaque resuelto — lo que trae la fila manda; los huecos se llenan
+    // v5.116: empaque resuelto — lo que trae la fila manda; los huecos se llenan
     // con la cascada macro → base de cubicaje → facturas del Liquidador (caso 313-147)
     // caso yugin 147: un 0 guardado NO cuenta como resuelto — la cascada sigue
     const propio = v => (v !== '' && v != null && !isNaN(parseFloat(v)) && parseFloat(v) > 0) ? parseFloat(v) : null;
@@ -4565,7 +4498,7 @@ function _pcTabMatch(r, info, gk, f) {
   return true;
 }
 
-/* v5.115: orden por columna — el mismo criterio de la Orden de Compra:
+/* v5.116: orden por columna — el mismo criterio de la Orden de Compra:
    clic = ascendente, otro clic = descendente, los "sin dato" siempre de últimos */
 function _pcTabValor(par, campo) {
   const r = par.r, info = par.info;
@@ -4737,7 +4670,7 @@ function _pcTabDetalle(d) {
     tierChips
   ].join(' ');
 
-  // v5.115: encabezados clicables para ORDENAR (flecha ▲▼, clic de nuevo = invertir)
+  // v5.116: encabezados clicables para ORDENAR (flecha ▲▼, clic de nuevo = invertir)
   const flecha = (estado, campo) => estado.campo === campo ? (estado.dir === 1 ? ' ▲' : ' ▼') : '';
   const thT = (campo, label, title) => `<th onclick="__pcTabOrdenar('${idEsc}','${campo}')" style="cursor:pointer" title="${esc(title || 'Ordenar por ' + label)}">${label}${flecha(sT, campo)}</th>`;
   const thG = (campo, label, title) => `<th class="${campo === 'desc' ? '' : 'right'}" onclick="__pcTabOrdenarG('${idEsc}','${campo}')" style="cursor:pointer" title="${esc(title || 'Ordenar por ' + label)}">${label}${flecha(sG, campo)}</th>`;
@@ -4851,7 +4784,7 @@ function getEnCaminoMap() {
   for (const fac of getEnCaminoFacturas()) {
     for (const r of fac.rows) {
       if (!r.ARTICULO) continue;
-      const k = toriRefKey(r.ARTICULO);              // v5.115: por producto
+      const k = toriRefKey(r.ARTICULO);              // v5.116: por producto
       if (!map.has(k)) map.set(k, { unidades: 0, facturas: [] });
       const e = map.get(k);
       e.unidades += r.CANTIDAD_TOTAL || 0;
@@ -4890,7 +4823,7 @@ function getEnCaminoTotals() {
 function renderEnCaminoPanel() {
   const el = document.getElementById('enCaminoPanel');
   if (!el) return;
-  // v5.115: depurar SOLO cuando las facturas ya cargaron del disco.
+  // v5.116: depurar SOLO cuando las facturas ya cargaron del disco.
   // Antes, este render corría durante el arranque (facturas aún vacías) y
   // borraba —y guardaba vacía— la lista de contenedores EN CAMINO.
   if (window._toriDatosListos && TORI.facturas.length > 0) {
@@ -5065,7 +4998,7 @@ const pct = n => fmtD(n, 1) + '%';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function norm(s) { return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
 
-/* ═══ v5.115: GEMELOS CON "/" — regla de Andrés (2026-10-08) ═══
+/* ═══ v5.116: GEMELOS CON "/" — regla de Andrés (2026-10-08) ═══
    Un mismo producto llega al macro como 225-96 y como 225-96/Q168: lo que va
    DESPUÉS de la barra es el código de fábrica del empaque de una importación.
    EL PRODUCTO ES LO QUE VA ANTES DE LA "/". Toda la cadena (Stock, San Benito,
@@ -5333,32 +5266,6 @@ function _extractInvoiceMeta(sheetsRaw) {
   return meta;
 }
 
-/* v5.115: MEDIDA DE LA CAJA (largo × ancho × alto, cm) desde la factura.
-   Formato Praga: columna "TAMAÑO CAJA" + las 2 siguientes (长 宽 高). Otros formatos:
-   una celda "63*50*55" / "63x50x55". Nunca toma "TAMAÑO DE BOLSA". */
-const _RX_MEDIDA_CAJA = /TAMA(Ñ|N)O\s*(DE\s*)?(LA\s*)?CAJA|MEDIDAS?\s*(DE\s*)?(LA\s*)?CAJA|CA?RTO?N\s*SIZE|CTN\s*SIZE|MEAS(UREMENT)?|DIMENSI/;
-function _colMedidaCaja(headers) {
-  return headers.findIndex(h => _RX_MEDIDA_CAJA.test(String(h || '').toUpperCase()));
-}
-function _leerMedidaCaja(r, idx) {
-  if (idx == null || idx < 0 || !r) return null;
-  const ok = v => v > 0 && v < 400;
-  const cel = r[idx];
-  if (typeof cel === 'string' && cel.trim()) {
-    const ns = (cel.replace(/,/g, '.').match(/\d+(?:\.\d+)?/g) || []).map(Number);
-    if (ns.length >= 3 && ok(ns[0]) && ok(ns[1]) && ok(ns[2])) return { l: ns[0], a: ns[1], h: ns[2] };
-  }
-  const l = parseFloat(r[idx]), a = parseFloat(r[idx + 1]), h = parseFloat(r[idx + 2]);
-  if (ok(l) && ok(a) && ok(h)) return { l: l, a: a, h: h };
-  return null;
-}
-window._leerMedidaCaja = _leerMedidaCaja;
-function _medidaCajaTxt(m) {
-  if (!m) return '';
-  const f = v => Number(v).toLocaleString('es-CO', { maximumFractionDigits: 1 });
-  return f(m.l) + ' × ' + f(m.a) + ' × ' + f(m.h);
-}
-
 async function parseInvoiceFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -5412,7 +5319,6 @@ async function parseInvoiceFile(file) {
           // v5.29: columna de descripción en chino (encabezado con caracteres chinos, '中文' o 'CHINESE')
           const iDescCN = raw[dataHeaderRow].findIndex((c, k) => k !== iDesc && (/[\u4e00-\u9fff]/.test(String(c)) || String(c).toUpperCase().includes('CHINESE')));
           const iMatB = ci('MATERIAL');
-          const iMedB = _colMedidaCaja(hCols);   // v5.115: medida de la caja
           let iCBM = hCols.findIndex(c => c.includes('CBM') || c.includes('CUBICAJE'));
           if (iCBM < 0 && dataHeaderRow + 1 < raw.length) {
             const nextRow = raw[dataHeaderRow+1].map(c => String(c).toUpperCase().trim());
@@ -5443,7 +5349,6 @@ async function parseInvoiceFile(file) {
               CBM:tcbm, TOTAL_CBM:tcbm, PESO:0, TOTAL_PESO:0,
               FOTO:rowToImg[i] || null,
             });
-            { const md = _leerMedidaCaja(r, iMedB); if (md) { const ro = rows[rows.length - 1]; ro.CAJA_L = md.l; ro.CAJA_A = md.a; ro.CAJA_H = md.h; } }
           }
         } else {
           // ── FORMAT A: Praga original ──
@@ -5476,7 +5381,6 @@ async function parseInvoiceFile(file) {
           if (iCant < 0 && iPrec > 0) iCant = iPrec - 1;
           const iTCBM = col('TOTAL CBM') >= 0 ? col('TOTAL CBM') : -1;
           const iCBM  = col('CBM') >= 0 ? col('CBM') : -1;
-          const iMedA = _colMedidaCaja(headers);   // v5.115: "TAMAÑO CAJA" (largo, ancho, alto)
           // v5.29: columna de descripción en chino
           const iDescCN_A = headers.findIndex((h, k) => k !== iDesc && (/[\u4e00-\u9fff]/.test(h) || h.toUpperCase().includes('CHINESE')));
           for (let i = hRow + 1; i < raw.length; i++) {
@@ -5499,7 +5403,6 @@ async function parseInvoiceFile(file) {
               TOTAL_CBM: tcbm, PESO: 0, TOTAL_PESO: 0,
               FOTO: rowToImg[i] || null,
             });
-            { const md = _leerMedidaCaja(r, iMedA); if (md) { const ro = rows[rows.length - 1]; ro.CAJA_L = md.l; ro.CAJA_A = md.a; ro.CAJA_H = md.h; } }
           }
         }
 
@@ -5617,7 +5520,7 @@ function _soDB() {
 }
 function _soActiva(row) {
   const db = _soDB();
-  const e = toriDBGet(db, row.codigo);   // v5.115: reconoce gemelos
+  const e = toriDBGet(db, row.codigo);   // v5.116: reconoce gemelos
   if (!e) return null;
   const iso = (row.fEntrada && row.fEntrada.toISOString) ? row.fEntrada.toISOString().slice(0, 10) : null;
   // entrada MÁS NUEVA que la de la oportunidad = llegó el pedido → consumida
@@ -5779,7 +5682,7 @@ async function handleFacturas(files) {
       factura._totalUnits = _u;
       factura._totalCBM   = Math.round(_c*10)/10;
       let existing = TORI.facturas.findIndex(x => x.name === factura.name);
-      // v5.115: la misma factura subida online (sin fotos) y recargada aquí con otro nombre de
+      // v5.116: la misma factura subida online (sin fotos) y recargada aquí con otro nombre de
       // archivo: mismo Nº de factura y mismo proveedor → se REEMPLAZA (con fotos), no se duplica.
       if (existing < 0 && typeof window._nubeMismaFactura === 'function') existing = TORI.facturas.findIndex(x => window._nubeMismaFactura(x, factura));
       if (existing >= 0) TORI.facturas[existing] = factura;
@@ -5808,7 +5711,7 @@ async function handleMacro(file) {
   try {
     const rows = await parseMacroFile(file);
     TORI.macroRows = rows;
-    TORI.classified = _toriUnirGemelos(rows).map(classifyMotorRow);   // v5.115: gemelos "/" = un producto
+    TORI.classified = _toriUnirGemelos(rows).map(classifyMotorRow);   // v5.116: gemelos "/" = un producto
     await saveMacroToStorage();
     updateAfterLoad();
     hideProgress();
@@ -5847,7 +5750,7 @@ function hideProgress() {
 /* ─── STORAGE SAVE/LOAD ─── */
 async function saveFacturasToStorage() {
   try {
-    // v5.115: TODO en UNA transacción (clear + puts juntos). Si la app se cierra a
+    // v5.116: TODO en UNA transacción (clear + puts juntos). Si la app se cierra a
     // mitad del guardado, la transacción se aborta COMPLETA y las facturas viejas
     // quedan intactas. (Antes: clear y puts en transacciones separadas — un cierre
     // a mitad dejaba el store vacío: incidente de pérdida de facturas 2026-08-01.)
@@ -5880,7 +5783,7 @@ async function saveFacturasToStorage() {
 }
 async function saveMacroToStorage() {
   try {
-    // v5.115: una sola transacción atómica (mismo blindaje que saveFacturasToStorage)
+    // v5.116: una sola transacción atómica (mismo blindaje que saveFacturasToStorage)
     const db = await _toriIDBOpen();
     await new Promise((res, rej) => {
       const tx = db.transaction('macro', 'readwrite');
@@ -6031,7 +5934,7 @@ function applyEnCaminoToToriClassified() {
     else if (pc == null && r.status === 'PROD_CHINA') { r.status = 'ORDENAR'; r.prodChina = null; }
     else if (pc != null) { r.prodChina = pc; }
   }
-  // v5.115: misma regla para la lista NO TRAER (praga_no_traer_v1). El Motor la aplica
+  // v5.116: misma regla para la lista NO TRAER (praga_no_traer_v1). El Motor la aplica
   // desde v5.107, pero el Hub no: el badge "a pedir" y el KPI "SKUs a reordenar" seguían
   // contando los vetados (1.055 vs 940 en la Orden sugerida). Misma lógica que el Motor,
   // con toriDBGet para que vetar un gemelo vete el producto.
@@ -6828,7 +6731,7 @@ function runVerification() {
 
   // Cross-reference: facturas vs macro
   if (TORI.facturas.length && TORI.classified.length) {
-    const liqRefs = new Set(TORI.facturas.flatMap(f => f.rows.map(r => toriRefBase(r.ARTICULO))));   // v5.115: por producto
+    const liqRefs = new Set(TORI.facturas.flatMap(f => f.rows.map(r => toriRefBase(r.ARTICULO))));   // v5.116: por producto
     const motorRefs = new Set(TORI.classified.map(r => toriRefBase(r.codigo)));
     const enAmbos = [...liqRefs].filter(r => motorRefs.has(r));
     const soloLiq = [...liqRefs].filter(r => !motorRefs.has(r));
@@ -6876,7 +6779,7 @@ function exportCSVFac(name, tipo) {
   const fac = TORI.facturas.find(f => f.name === name);
   if (!fac) return;
   const p = fac.params || getParams();
-  // v5.115: los Excel de proveedor traen celdas con SALTOS DE LÍNEA dentro
+  // v5.116: los Excel de proveedor traen celdas con SALTOS DE LÍNEA dentro
   // ("BOTELLA\nPLASTICA") y el CSV partía la fila en dos — la palabra quedaba
   // cortada y el precio suelto en la línea siguiente (reporte de Andrés,
   // PRAGA-138: las empleadas se confundían con el precio). Todo texto que va
@@ -6905,7 +6808,7 @@ function exportCSVFac(name, tipo) {
   toast(`✓ CSV ${tipo} descargado`, 'green');
 }
 
-/* ═══ v5.115: EXCEL COMPLETO CON FOTOS (pedido de Andrés) ═══
+/* ═══ v5.116: EXCEL COMPLETO CON FOTOS (pedido de Andrés) ═══
    Un .csv es TEXTO PLANO: no puede llevar imágenes dentro, ningún programa
    puede. Por eso el mismo contenido del "CSV Completo" — las MISMAS 16
    columnas, con los mismos nombres y los mismos números — sale también como
@@ -7179,7 +7082,7 @@ updateYuanRate();
     chinaSort: {field:null, dir:1},
     stockSort: {field:null, dir:1}
   };
-  window.STATE = STATE; // v5.115: puente para el Distribuidor de Contenedores (misma referencia, solo lectura desde DIST)
+  window.STATE = STATE; // v5.116: puente para el Distribuidor de Contenedores (misma referencia, solo lectura desde DIST)
 
   var CATS = [
     // Accesorios personales
@@ -7239,7 +7142,7 @@ updateYuanRate();
     GRUPO_EXCLUIDO: {label:'Grupo excluido', color:'#8E8E93'},
     ROTACION_LENTA: {label:'Rotación > límite', color:'#FF9500'},
     DATO_INCOMPLETO: {label:'Fechas incompletas', color:'#FF3B30'},
-    NO_TRAER: {label:'\ud83d\udeab No traer', color:'#D70015'}   // v5.115: vetados (defectos u otra razón) — nunca se vuelven a sugerir
+    NO_TRAER: {label:'\ud83d\udeab No traer', color:'#D70015'}   // v5.116: vetados (defectos u otra razón) — nunca se vuelven a sugerir
   };
 
   function loadParams(){
@@ -7255,7 +7158,7 @@ updateYuanRate();
     if(typeof triggerAutosave==='function') triggerAutosave('motor-params');
   }
 
-  /* ═══ v5.115: LISTA NO TRAER — productos vetados (defectos u otra razón).
+  /* ═══ v5.116: LISTA NO TRAER — productos vetados (defectos u otra razón).
      Se guardan en praga_no_traer_v1, viajan en el backup, y el Motor los saca
      de la orden sugerida AUTOMÁTICAMENTE en cada recálculo: no hay que
      recordarlos ni sacarlos a ojo nunca más. ═══ */
@@ -7268,7 +7171,7 @@ updateYuanRate();
     try { localStorage.setItem(NO_TRAER_KEY, JSON.stringify(db)); }
     catch(e){ if (window.diag) diag('NO TRAER: no se pudo guardar', e); }
     if (typeof triggerAutosave === 'function') triggerAutosave('no-traer');
-    // v5.115: la insignia "a pedir" y el KPI del Hub también se actualizan al vetar/quitar
+    // v5.116: la insignia "a pedir" y el KPI del Hub también se actualizan al vetar/quitar
     // (mismo criterio que toggleEnCamino desde v5.24; el Hub aplica el veto en applyEnCaminoToToriClassified)
     if (typeof window.updateAfterLoad === 'function') { try { window.updateAfterLoad(); } catch(e) {} }
   }
@@ -7294,7 +7197,7 @@ updateYuanRate();
   }
   window.getSegundaOportDB = loadSegundaOport;
   function _soActivaDe(row){
-    var e = toriDBGet(loadSegundaOport(), row.codigo);   // v5.115: reconoce gemelos
+    var e = toriDBGet(loadSegundaOport(), row.codigo);   // v5.116: reconoce gemelos
     if (!e) return null;
     var iso = (row.fEntrada && row.fEntrada.toISOString) ? row.fEntrada.toISOString().slice(0,10) : null;
     return (!e.fEntradaBase || !iso || iso <= e.fEntradaBase) ? e : null;
@@ -7344,7 +7247,7 @@ updateYuanRate();
     if (!codigo) return;
     var motivo = motivoDado;
     if (motivo == null) {
-      // v5.115: toriPrompt — el prompt() nativo NO existe en TORI.exe (Electron)
+      // v5.116: toriPrompt — el prompt() nativo NO existe en TORI.exe (Electron)
       motivo = (typeof window.toriPrompt === 'function')
         ? await window.toriPrompt('Motivo del veto para '+codigo+' (defectos, mala calidad, no rota, etc.):', 'Defectos')
         : '';
@@ -7357,7 +7260,7 @@ updateYuanRate();
   window.__ntQuitar = function(codigo){
     var db = loadNoTraer();
     delete db[norm(String(codigo == null ? '' : codigo).trim())];
-    // v5.115: quitar el veto del PRODUCTO quita también el de sus gemelos con "/"
+    // v5.116: quitar el veto del PRODUCTO quita también el de sus gemelos con "/"
     toriDBKeys(db, codigo).forEach(function(kk){ delete db[kk]; });
     saveNoTraer(db);
     if (typeof toast === 'function') toast('\u2713 '+codigo+' quitado de NO TRAER — vuelve a la orden si aplica');
@@ -7563,7 +7466,7 @@ updateYuanRate();
         else { r.prodChina = null; if (r.status === 'PROD_CHINA') r.status = 'ORDENAR'; }
       });
     } catch(e) {}
-    // v5.115: lo VETADO en la lista NO TRAER (defectos u otra razón) NUNCA se sugiere
+    // v5.116: lo VETADO en la lista NO TRAER (defectos u otra razón) NUNCA se sugiere
     // (mismo mecanismo, lógica aparte). Se aplica de último para que un veto quitado
     // devuelva la referencia a ORDENAR en el mismo recálculo.
     // 🔄 poda: si el macro trae una entrada MÁS NUEVA que la de la oportunidad,
@@ -7574,7 +7477,7 @@ updateYuanRate();
       if (Object.keys(soDBp).length) {
         var soCambio = false;
         data.forEach(function(r){
-          var e = toriDBGet(soDBp, r.codigo);   // v5.115: reconoce gemelos
+          var e = toriDBGet(soDBp, r.codigo);   // v5.116: reconoce gemelos
           if (!e || !e.fEntradaBase) return;
           var iso = (r.fEntrada && r.fEntrada.toISOString) ? r.fEntrada.toISOString().slice(0,10) : null;
           if (iso && iso > e.fEntradaBase) { toriDBKeys(soDBp, r.codigo).forEach(function(kk){ delete soDBp[kk]; }); soCambio = true; }
@@ -7586,7 +7489,7 @@ updateYuanRate();
       var ntDB = loadNoTraer();
       var ntAny = Object.keys(ntDB).length > 0;
       data.forEach(function(r){
-        var nt = ntAny ? (toriDBGet(ntDB, r.codigo) || null) : null;   // v5.115: vetar un gemelo veta el producto
+        var nt = ntAny ? (toriDBGet(ntDB, r.codigo) || null) : null;   // v5.116: vetar un gemelo veta el producto
         if (nt && r.status === 'ORDENAR') { r.status = 'NO_TRAER'; r.noTraer = nt; }
         else if (nt) { r.noTraer = nt; }
         else { r.noTraer = null; if (r.status === 'NO_TRAER') r.status = 'ORDENAR'; }
@@ -7905,7 +7808,7 @@ updateYuanRate();
     renderOrdenTable();
   }
 
-  /* ═══ v5.115: REPETIDOS EN TODA LA CADENA DE SUMINISTRO ═══
+  /* ═══ v5.116: REPETIDOS EN TODA LA CADENA DE SUMINISTRO ═══
      Una referencia no debería estar en dos eslabones a la vez. TORI clasifica
      cada referencia en UN solo estado (por prioridad), así que estas repeticiones
      quedaban invisibles. Aquí se cruzan los 4 eslabones de forma independiente:
@@ -7914,7 +7817,7 @@ updateYuanRate();
   function computeRepetidosCadena(){
     var stockMap = new Map();   // norm -> {saldo, nombre, codigo}
     var cls = (window.TORI && window.TORI.classified) || [];
-    // v5.115: TODO por PRODUCTO — 225-96 en stock y 225-96/Q168 en camino SON el
+    // v5.116: TODO por PRODUCTO — 225-96 en stock y 225-96/Q168 en camino SON el
     // mismo producto en 2 eslabones, y la vista oficial de Repetidos lo atrapa
     var _rk = function(c){ return (typeof window.toriRefKey === 'function') ? window.toriRefKey(c) : norm(c); };
     for (var i = 0; i < cls.length; i++){
@@ -7971,14 +7874,14 @@ updateYuanRate();
   }
 
   function renderRepetidosCadena(){
-    // v5.115: el recuadro rojo se retiró — la pastilla 🔁 Repetidos tiene toda la
+    // v5.116: el recuadro rojo se retiró — la pastilla 🔁 Repetidos tiene toda la
     // información con foto, buscador, filtros y descarga. Aquí solo se calcula.
     try { STATE.repetidosCadena = computeRepetidosCadena(); } catch(e){ STATE.repetidosCadena = []; }
     var box = document.getElementById('repetidosCadenaBox');
     if (box) box.innerHTML = '';
   }
 
-  /* ═══ v5.115: VISTA 🔁 REPETIDOS (reemplaza la pastilla "Orden de compra abierta") ═══
+  /* ═══ v5.116: VISTA 🔁 REPETIDOS (reemplaza la pastilla "Orden de compra abierta") ═══
      Tabla con FOTO, buscador (el mismo de arriba), filtro de categoría, y chips para
      seleccionar UNA combinación específica (STOCK + EN CAMINO, etc.). Descarga con fotos. */
   function renderRepetidosTable(search, grupo){
@@ -8050,7 +7953,7 @@ updateYuanRate();
         ? '<img src="'+foto+'" style="width:32px;height:32px;object-fit:cover;border-radius:7px;cursor:zoom-in;" onclick="toriZoomFotoCod(\''+esc(r.codigo).replace(/'/g,"\\'")+'\')" loading="lazy">'
         : '<span style="color:#C7C7CC;">—</span>';
       function celda(v, color, docs){
-        // v5.115: el documento/contenedor va VISIBLE debajo de las unidades, para ir
+        // v5.116: el documento/contenedor va VISIBLE debajo de las unidades, para ir
         // directo a la factura u orden y solucionar el repetido.
         var unds = v ? fmtNum(v) : (docs ? '<span style="color:#FF9500;" title="Este documento quedó con 0 unidades — re-súbelo o revísalo">0 ⚠</span>' : '—');
         var docsHtml = docs ? '<div style="font-size:10px;font-weight:600;color:'+color+';opacity:.75;white-space:normal;max-width:150px;">'+esc(docs)+'</div>' : '';
@@ -8238,12 +8141,12 @@ updateYuanRate();
     data.forEach(function(r){ if(r.status!=='ORDENAR') counts[r.status] = (counts[r.status]||0)+1; });
     var html = '<button class="pill '+(STATE.ordenView==='ORDEN'?'active':'')+'" data-view="ORDEN">Orden sugerida · '+data.filter(function(r){return r.status==='ORDENAR';}).length+'</button>';
     Object.keys(STATUS_META).forEach(function(k){
-      // v5.115: "Orden de compra abierta" solo aparece si de verdad hay referencias
+      // v5.116: "Orden de compra abierta" solo aparece si de verdad hay referencias
       // en ese estado (la pastilla en 0 no aportaba; si algún día hay OC, reaparece)
       if (k === 'OC_PENDIENTE' && counts[k] === 0) return;
       html += '<button class="pill '+(STATE.ordenView===k?'active':'')+'" data-view="'+k+'">'+STATUS_META[k].label+' · '+counts[k]+'</button>';
     });
-    // v5.115: pastilla 🔁 Repetidos — vista completa con foto, buscador y filtro por combinación
+    // v5.116: pastilla 🔁 Repetidos — vista completa con foto, buscador y filtro por combinación
     var nRep = (STATE.repetidosCadena || []).length;
     html += '<button class="pill '+(STATE.ordenView==='REPETIDOS'?'active':'')+'" data-view="REPETIDOS" style="'+(nRep>0 && STATE.ordenView!=='REPETIDOS'?'border-color:#FF3B30;color:#D70015;':'')+'">🔁 Repetidos · '+nRep+'</button>';
     // v5.23: el conteo "\ud83d\udea2 En camino · N" ya sale del loop de estados (clic = ver esas referencias).
@@ -8282,7 +8185,7 @@ updateYuanRate();
       if (STATE.filtroPG === 'SIN' && p) return false;
     }
     if (search && norm(r.codigo).indexOf(search) === -1 && norm(r.nombre).indexOf(search) === -1 && norm(r.proveedorChina || '').indexOf(search) === -1 &&
-        !(r.gemelos || []).some(function(g){ return norm(g).indexOf(search) !== -1; })) return false;   // v5.115: "Q168" encuentra 225-96
+        !(r.gemelos || []).some(function(g){ return norm(g).indexOf(search) !== -1; })) return false;   // v5.116: "Q168" encuentra 225-96
     return true;
   }
 
@@ -8328,7 +8231,7 @@ updateYuanRate();
     var list = showExcl ? STATE.excluidos.filter(function(r){return r.status===STATE.ordenView;}) : STATE.ordenar.slice();
     if (!showExcl) list.forEach(function(r){ if (r.proveedorChina === undefined) attachChina(r); });
     var filtered = list.filter(function(r){ return _ordenPasaFiltro(r, search, grupo); });
-    // v5.115: en "Tiene inventario" se ve qué % de la última entrada ya se vendió
+    // v5.116: en "Tiene inventario" se ve qué % de la última entrada ya se vendió
     // (llegaron 100, quedan 90 → 10 %). MISMA fórmula que Stock y Liquidación
     // (computeStockProjections) para que el número sea idéntico en las dos pantallas.
     var verPct = showExcl && STATE.ordenView === 'EN_STOCK';
@@ -8356,7 +8259,7 @@ updateYuanRate();
       return '<th data-sort="'+field+'">'+label+arrow+'</th>';
     }
 
-    // v5.115: en la vista Bodega San Benito, el Excel de traslados aparece AQUÍ
+    // v5.116: en la vista Bodega San Benito, el Excel de traslados aparece AQUÍ
     // (donde se trabaja), no solo en la pantalla de Importar Archivos.
     var sbBar = document.getElementById('sbTrasladoBar');
     if (STATE.ordenView === 'BODEGA_SB') {
@@ -8371,13 +8274,12 @@ updateYuanRate();
       if (sbBar) sbBar.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(175,82,222,.08);border:1px solid rgba(175,82,222,.35);border-radius:11px;padding:9px 14px;margin:0 0 10px;font-size:12.5px;">'+
         '<span>🏬</span><span style="flex:1;min-width:220px;">Cruce de traslados: qué <b>traer</b> (sin stock en tienda), qué <b>evaluar</b> y qué <b>no traer</b> — con foto, precio sugerido y contenedor.</span>'+
         '<button id="sbTrasladoBtn2" onclick="window.exportTrasladoSanBenito && exportTrasladoSanBenito()" style="background:rgba(52,199,89,.1);color:#1e8e3e;border:1px solid rgba(52,199,89,.4);border-radius:9px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">⬇ Excel traslado (FOTOS)</button>'+
-        '<button id="sbMedidasBtn2" onclick="window.abrirCompletarMedidas && abrirCompletarMedidas()" title="Agrega SOLO la medida de las cajas a facturas ya cargadas (no cambia precios, flete, dólar ni fotos)" style="background:rgba(0,122,255,.08);color:#0a62c2;border:1px solid rgba(0,122,255,.35);border-radius:9px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">📐 Completar medidas</button>'+
       '</div>';
     } else if (sbBar) {
       sbBar.innerHTML = '';
     }
 
-    // v5.115: barra de gestión de la lista NO TRAER (agregar por código + ver vetados sin fila en el macro)
+    // v5.116: barra de gestión de la lista NO TRAER (agregar por código + ver vetados sin fila en el macro)
     var ntBar = document.getElementById('ntGestionBar');
     if (STATE.ordenView === 'NO_TRAER') {
       if (!ntBar) {
@@ -8421,11 +8323,11 @@ updateYuanRate();
       '<tr><th>Foto</th>'+th('Código','codigo')+th('Nombre','nombre')+th('Categoría','categoria')+th('Tier','tier')+th('Días','dias')+th('Última entrada (unds)','cantEntrada')+th('Unid./caja','unidEmpaque')+th('Cajas a pedir','cajas')+th('Unid. a pedir','unidPedir')+th('Cubicaje m³','cubPedir')+th('Costo unit.','costoUnitario')+th('Costo envío/u','costoEnvioUnit')+th('Precio sugerido','precioSugerido')+th('Valor línea','valorLinea')+th('Contenedor','contenedor')+th('Proveedor','proveedorChina')+'<th title="Mandar a un pedido de Producci\u00f3n China espec\u00edfico">\ud83c\udfed</th>'+'<th title="Vetar: pasa a la lista NO TRAER y no se vuelve a sugerir">\ud83d\udeab</th></tr>';
     document.getElementById('ordenTableHead').innerHTML = head;
 
-    // v5.115: cuántas refs de ESTA vista tiene cada proveedor — para el recuadrito morado ×N
+    // v5.116: cuántas refs de ESTA vista tiene cada proveedor — para el recuadrito morado ×N
     var provCount = {};
     if (!showExcl) list.forEach(function(r){ var _p = (r.proveedorChina||'').trim(); if(_p) provCount[_p] = (provCount[_p]||0)+1; });
     var rowsHtml = filtered.map(function(r){
-      // v5.115: foto para decidir SIN tildar la tabla — placeholder de cero peso;
+      // v5.116: foto para decidir SIN tildar la tabla — placeholder de cero peso;
       // la imagen solo se carga cuando la fila entra en pantalla, y el clic la amplía.
       var tieneFoto = (typeof window.getFotoByCodigo === 'function') && !!window.getFotoByCodigo(r.codigo);
       var fotoCell = tieneFoto
@@ -8453,7 +8355,7 @@ updateYuanRate();
         }
         var exclBg = r.status==='EN_CAMINO' ? ' style="background:#E5F3FB;"' : (r.status==='BODEGA_SB' ? ' style="background:#F5EDFB;"' : (r.status==='PROD_CHINA' ? ' style="background:#FBEEE4;"' : (r.status==='NO_TRAER' ? ' style="background:#FDECEC;"' : '')));
         var gemMarkX = (r.gemelos && r.gemelos.length) ? '<div style="font-size:10.5px;color:#6C5CE7;font-weight:600;margin-top:1px;">= '+r.gemelos.map(esc).join(' · ')+'</div>' : '';
-        // v5.115: columna % Vendido (solo en Tiene inventario): barra + número + "quedan X de Y"
+        // v5.116: columna % Vendido (solo en Tiene inventario): barra + número + "quedan X de Y"
         var pctCell = '';
         if (verPct) {
           if (r.pctVendido != null) {
@@ -8478,7 +8380,7 @@ updateYuanRate();
       var tm = TIER_META[r.tier];
       var alertMark = r.stockAlerta ? ' <span title="Stock registrado en otra entrada de este código" style="color:#FF3B30;">🔁</span>' : '';
       var ecMark = r.enCamino ? ' <span title="YA VIENE EN CAMINO: '+esc(r.enCamino.facturas.join(', '))+' — '+fmtNum(r.enCamino.unidades)+' unidades en tránsito" style="color:#32ADE6;">🚢</span>' : '';
-      // v5.115: el producto unido muestra los códigos gemelos con "/" que lleva adentro
+      // v5.116: el producto unido muestra los códigos gemelos con "/" que lleva adentro
       var gemMark = (r.gemelos && r.gemelos.length) ? '<div style="font-size:10.5px;color:#6C5CE7;font-weight:600;margin-top:1px;" title="Mismo producto con otro código de empaque: TORI los cuenta como UNO (stock, ventas, cadena y orden)">= '+r.gemelos.map(esc).join(' · ')+'</div>' : '';
       var soMark = r.segundaOport ? ' <span onclick="window.__soQuitar(\''+esc(r.codigo).replace(/'/g, "\\'")+'\')" title="\ud83d\udd04 Segunda oportunidad dada el '+esc(r.segundaOport.fecha||'')+' \u2014 est\u00e1 en la orden aunque pas\u00f3 el l\u00edmite de d\u00edas. Vale por esta importaci\u00f3n: al llegar entrada nueva se consume sola. Clic para quit\u00e1rsela ya." style="cursor:pointer;color:#C05621;">\ud83d\udd04</span>' : '';
       var rowBg = r.stockAlerta ? ' style="background:#FFF4E5;"' : (r.enCamino ? ' style="background:#E5F3FB;"' : '');
@@ -8501,7 +8403,7 @@ updateYuanRate();
     }).join('');
     document.getElementById('ordenTableBody').innerHTML = rowsHtml || '<tr><td colspan="19" class="center" style="padding:30px;color:#8E8E93">No hay referencias que coincidan con el filtro.</td></tr>';
     var valorOrden = (STATE.ordenar||[]).reduce(function(s,r){return s+(r.valorLinea||0);},0);
-    // v5.115: cubicaje de LO MOSTRADO — al buscar "bolso" (o filtrar por categoría) se ve
+    // v5.116: cubicaje de LO MOSTRADO — al buscar "bolso" (o filtrar por categoría) se ve
     // al instante cuántos m³ y cajas suma eso; si hay filtro, también el total de la orden.
     var extraCub = '';
     if (!showExcl) {
@@ -8522,10 +8424,10 @@ updateYuanRate();
       mfBtn.classList.toggle('hidden', !mfShow);
       if (mfShow) mfBtn.textContent = '\ud83c\udfed Mandar estas ' + filtered.length.toLocaleString('es-CO') + ' refs a un pedido\u2026';
     }
-    _wireOrdenFotos();   // v5.115: fotos perezosas — solo cargan las filas visibles
+    _wireOrdenFotos();   // v5.116: fotos perezosas — solo cargan las filas visibles
   }
 
-  /* v5.115: mismo mecanismo de carga perezosa de la pestaña China, con observer propio */
+  /* v5.116: mismo mecanismo de carga perezosa de la pestaña China, con observer propio */
   var _ordenFotoObs = null;
   function _wireOrdenFotos(){
     var phs = document.querySelectorAll('#ordenTableBody .china-foto-ph');
@@ -8556,7 +8458,7 @@ updateYuanRate();
     return (s==null?'':s.toString()).replace(/[&<>]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});
   }
 
-  /* ═══ v5.115: GUÍA DE VIAJE A CHINA — un solo HTML offline con TODO el negocio:
+  /* ═══ v5.116: GUÍA DE VIAJE A CHINA — un solo HTML offline con TODO el negocio:
      foto, proveedor, precio RMB, cubicaje, días de venta, cadena completa
      (stock · en camino · San Benito · fábrica), ⭐ ganadores para pedir parecidos
      y 🐌 lentos (aunque tengan stock viejo) para NO repetir el error en otra
@@ -8570,7 +8472,7 @@ updateYuanRate();
     var ntDB = loadNoTraer();
     var fotoDe = (typeof window.getFotoByCodigo === 'function') ? window.getFotoByCodigo : function(){ return null; };
 
-    /* v5.115: CASCADA DE FUENTES para el PROVEEDOR (regla de v5.87 · vacio no es dato):
+    /* v5.116: CASCADA DE FUENTES para el PROVEEDOR (regla de v5.87 · vacio no es dato):
        Datos para China → filas guardadas de los pedidos de Produccion China. Asi una
        referencia que ya salio en un pedido llega a la guia CON su proveedor aunque la
        base Datos China todavia no lo tenga. Nunca pisa un proveedor real. */
@@ -8578,7 +8480,7 @@ updateYuanRate();
     try {
       ((window.TORI && TORI.prodChina) || []).forEach(function(doc){
         ((doc && doc.rows) || []).forEach(function(r){
-          var k = toriRefKey(r && r.ref);   // v5.115: por producto
+          var k = toriRefKey(r && r.ref);   // v5.116: por producto
           var pv = String((r && r.proveedor) || '').trim();
           if (k && pv && pv.toUpperCase() !== 'NUEVO' && !provPC[k]) provPC[k] = pv;
         });
@@ -8615,7 +8517,7 @@ updateYuanRate();
 
     var items = Object.keys(porRef).map(function(k){
       var g = porRef[k];
-      // v5.115: Datos China del producto campo por campo (como attachChina): si la
+      // v5.116: Datos China del producto campo por campo (como attachChina): si la
       // descripción quedó en 225-97 y el precio en 225-97/L2024, la tarjeta lleva los dos
       var chTodos = toriDBTodos(chinaDB, g.codigo), ch = {};
       chTodos.forEach(function(o){
@@ -8809,7 +8711,7 @@ updateYuanRate();
 '  var provs = {};',
 '  ITEMS.forEach(function(it){ var k = it.prov || "SIN PROVEEDOR"; provs[k] = (provs[k]||0) + 1; });',
 '  var sel = document.getElementById("prov");',
-'  /* v5.115: cada proveedor con SU CONTEO y los que mas referencias tienen primero */',
+'  /* v5.116: cada proveedor con SU CONTEO y los que mas referencias tienen primero */',
 '  var claves = Object.keys(provs).sort(function(a,b){',
 '    if (a === "SIN PROVEEDOR") return 1;',
 '    if (b === "SIN PROVEEDOR") return -1;',
@@ -9020,7 +8922,7 @@ SC,
 
   function exportLiquidacion(){
     var source = STATE.liqView==='TODO' ? (STATE.stockDisponible||[]) : (STATE.liquidacion||[]);
-    // v5.115: precio de costo en pesos AL LADO de la proyección de venta total
+    // v5.116: precio de costo en pesos AL LADO de la proyección de venta total
     var headers = ['Codigo','Nombre','Categoria','Cantidad ultima entrada','Saldo actual','% Vendido','Dias en bodega','Fecha ultima entrada','Proyeccion dias para agotar stock','Precio costo unitario (COP)','Fuente de la proyeccion','Cubicaje unitario m3','Cubicaje inmovilizado m3','Capital inmovilizado (COP)'];
     var data = source.map(function(r){
       return [r.codigo, r.nombre, r.categoria, r.cantEntrada, r.saldo, r.pctVendido!=null?Math.round(r.pctVendido*1000)/10:'', r.diasEnBodega, r.fEntrada? r.fEntrada.toISOString().slice(0,10):'', r.diasEstimados, r.costoUnitario!=null? r.costoUnitario : '', r.velocidadFuente||'', r.cubicaje, r.cubicajeInmovilizado, r.valorLinea];
@@ -9068,7 +8970,7 @@ SC,
         var db = STATE.chinaDB || loadChinaDB();
         var n = 0, updated = 0;
         var today = new Date().toISOString().slice(0,10);
-        // v5.115: una fila vale si trae AL MENOS UN dato útil (precio, descripción
+        // v5.116: una fila vale si trae AL MENOS UN dato útil (precio, descripción
         // china o proveedor). Antes se exigía precio y los archivos que el proveedor
         // devolvía solo con descripciones/tiendas (como YUGIN) se descartaban enteros.
         var hasCJK = function(s){ return /[\u4e00-\u9fff]/.test(s); };
@@ -9127,7 +9029,7 @@ SC,
   }
   function attachChina(r){
     var db = STATE.chinaDB || {};
-    // v5.115: Datos China del producto — si el dato está guardado con el código
+    // v5.116: Datos China del producto — si el dato está guardado con el código
     // gemelo (225-96/Q168) también sirve; campo por campo, vacío no es dato
     var todos = toriDBTodos(db, r.codigo);
     var c = todos.length ? todos[0] : null;
@@ -9625,7 +9527,7 @@ SC,
         var foto = (typeof window.getFotoByCodigo === 'function') ? window.getFotoByCodigo(r.codigo) : null;
         if (foto) {
           try {
-            // v5.115: FOTO NÍTIDA para el proveedor — va la resolución completa de la
+            // v5.116: FOTO NÍTIDA para el proveedor — va la resolución completa de la
             // bóveda (hasta 1200px; si ya está comprimida pasa TAL CUAL, sin recomprimir:
             // el helper descarta el re-encode cuando sale más pesado). Antes iba a 480px
             // re-comprimida y el proveedor no alcanzaba a ver el producto al ampliar.
@@ -9790,7 +9692,7 @@ SC,
   }
   function attachCost(r, cantidadOverride){
     var db = STATE.costDB || {};
-    var c = toriDBGet(db, r.codigo);   // v5.115: reconoce gemelos
+    var c = toriDBGet(db, r.codigo);   // v5.116: reconoce gemelos
     if(c){
       r.costoUnitario = c.costo;
       var _liq = c.liquidador || {};
@@ -10644,7 +10546,7 @@ SC,
 
   function applyCubicajeOverlay(row){
     var db = STATE.cubicajeDB || {};
-    // v5.115: el cubicaje guardado con el código gemelo también sirve al producto
+    // v5.116: el cubicaje guardado con el código gemelo también sirve al producto
     toriDBTodos(db, row.codigo).forEach(function(c){
       if(isMissing(row.cubicaje) && c.cubicaje!=null) row.cubicaje = c.cubicaje;
       if(isMissing(row.unidEmpaque) && c.unidEmpaque!=null) row.unidEmpaque = c.unidEmpaque;
@@ -11311,7 +11213,7 @@ SC,
         btn.classList.add('active');
         var t=document.getElementById(btn.getAttribute('data-tab'));
         if(t)t.classList.add('active');
-        // v5.115: la pestaña Producción China se re-pinta al entrar (datos siempre frescos)
+        // v5.116: la pestaña Producción China se re-pinta al entrar (datos siempre frescos)
         if(btn.getAttribute('data-tab')==='tabProdChina' && typeof window.renderProdChinaTab==='function'){ try{ window.renderProdChinaTab(); }catch(e){} }
       };
     });
@@ -11429,7 +11331,7 @@ SC,
   
     // TORI Bridge: called when macro is loaded
     window.__motorBridge = function(toriMacroRows, fileName) {
-      // v5.115: 225-96 y 225-96/Q168 son UN producto — se unen antes de clasificar
+      // v5.116: 225-96 y 225-96/Q168 son UN producto — se unen antes de clasificar
       var _filas = (typeof window._toriUnirGemelos === 'function') ? window._toriUnirGemelos(toriMacroRows||[]) : (toriMacroRows||[]);
       STATE.rows = _filas.map(function(r){
         var nombre=String(r.nombre||'');
@@ -13772,7 +13674,7 @@ async function restaurarMaestro(){
       if(EMB.catRules && Object.keys(EMB.catRules).length) state.catRules=EMB.catRules;
       if(Array.isArray(EMB.categorias)) state.categorias=EMB.categorias;
       if(EMB.fecha) setCatDate(EMB.fecha);
-      // v5.115: un archivo generado para el cliente abre DIRECTO en el catálogo
+      // v5.116: un archivo generado para el cliente abre DIRECTO en el catálogo
       // PI2, ocultando la cáscara interna de TORI (sidebar y topbar).
       try{
         if(typeof showScreen==='function') showScreen('pi2');
@@ -13810,7 +13712,7 @@ async function restaurarMaestro(){
 window.__pi2Bridge = function(toriCatalog) {
   var byRef = new Map(state.catalogo.map(function(p){ return [p.ref, p]; }));
   var added = 0, updated = 0;
-  var cambiados = [];   // v5.115: solo esto se escribe en la bóveda
+  var cambiados = [];   // v5.116: solo esto se escribe en la bóveda
   (toriCatalog||[]).forEach(function(e) {
     var ref = String(e.ref||'').trim(); if(!ref) return;
     var pvp = Number(e.pvp)||0;
@@ -13827,7 +13729,7 @@ window.__pi2Bridge = function(toriCatalog) {
       origenCSV: 'tori'
     };
     if(ex){
-      // v5.115: ¿cambió algo DE VERDAD? El puente corre en cada recálculo del Motor
+      // v5.116: ¿cambió algo DE VERDAD? El puente corre en cada recálculo del Motor
       // (devolver una ref, vetar, editar cajas…) y antes reescribía el catálogo
       // COMPLETO en la bóveda (miles de escrituras con foto por clic): el Backup
       // quedaba haciendo fila detrás y "nunca salía" (reporte 2026-08-13).
@@ -14011,7 +13913,7 @@ async function exportarBackupConFotos() {
     }
 
     // 2. Construir facturas CON fotos reinyectadas
-    // v5.115: copiar TODOS los campos de la factura ({...f}) — antes se perdía 'meta'
+    // v5.116: copiar TODOS los campos de la factura ({...f}) — antes se perdía 'meta'
     const facConFotos = (TORI.facturas || []).map(f => ({
       ...f,
       rows: f.rows.map((r, i) => {
@@ -14032,8 +13934,8 @@ async function exportarBackupConFotos() {
       'praga_reorden_params', 'praga_ext_files_log_v1', 'praga_cloud_url_v1',
       'tori_dist_overrides', 'tori_dist_seeded', 'tori_dist_nuevos',  // v5.68
       'praga_no_traer_v1',  // lista NO TRAER
-      'tori_segunda_oport_v1',  // v5.115: segunda oportunidad de Rotación > límite
-      'tori_nube_cfg_v1', 'tori_nube_estado_v1'  // v5.115: nube (Supabase)
+      'tori_segunda_oport_v1',  // v5.116: segunda oportunidad de Rotación > límite
+      'tori_nube_cfg_v1', 'tori_nube_estado_v1'  // v5.116: nube (Supabase)
     ];
     const motorLS = {};
     for (const k of lsKeys) {
@@ -14139,8 +14041,8 @@ async function exportarBackupMaestro() {
       'praga_cloud_url_v1',
       'tori_dist_overrides', 'tori_dist_seeded', 'tori_dist_nuevos',
       'praga_no_traer_v1',  // lista NO TRAER
-      'tori_segunda_oport_v1',  // v5.115: segunda oportunidad de Rotación > límite
-      'tori_nube_cfg_v1', 'tori_nube_estado_v1'  // v5.115: nube (Supabase)
+      'tori_segunda_oport_v1',  // v5.116: segunda oportunidad de Rotación > límite
+      'tori_nube_cfg_v1', 'tori_nube_estado_v1'  // v5.116: nube (Supabase)
     ];
     const motorLS = {};
     for (const k of lsKeys) {
@@ -14228,7 +14130,7 @@ async function _leerPI2IndexedDB() {
         } else { pending--; }
 
         if (stores.includes('meta')) {
-          // v5.115: leer TODAS las claves del store meta (antes una lista fija dejaba
+          // v5.116: leer TODAS las claves del store meta (antes una lista fija dejaba
           // por fuera 'facturas' y 'params' de PI2). Se excluyen únicamente los
           // handles de archivo del sistema (no se pueden guardar en JSON).
           const tx2 = db.transaction('meta', 'readonly');
@@ -14346,7 +14248,7 @@ async function restaurarBackupMaestro(file) {
       // 2. Motor localStorage
       if (sec.motor) {
         const m = sec.motor;
-        // v5.115: restauración GENÉRICA — toda clave guardada en el backup vuelve
+        // v5.116: restauración GENÉRICA — toda clave guardada en el backup vuelve
         // a localStorage tal cual (antes una lista fija dejaba claves por fuera,
         // p. ej. los overrides de la junta y la mercancía nueva del Distribuidor).
         for (const lsKey of Object.keys(m)) {
@@ -14359,7 +14261,7 @@ async function restaurarBackupMaestro(file) {
         const macro = m['tori_macro_live'] || m['tori_macro'];
         if (Array.isArray(macro) && macro.length) {
           TORI.macroRows = macro;
-          TORI.classified = ((typeof _toriUnirGemelos === 'function') ? _toriUnirGemelos(macro) : macro).map(classifyMotorRow);   // v5.115: gemelos "/" = un producto
+          TORI.classified = ((typeof _toriUnirGemelos === 'function') ? _toriUnirGemelos(macro) : macro).map(classifyMotorRow);   // v5.116: gemelos "/" = un producto
           await saveMacroToStorage(); // v5.0: IndexedDB
           resumen.push(macro.length.toLocaleString('es-CO') + ' refs del Motor Reorden');
         }
@@ -14472,7 +14374,7 @@ function _registerAutosaveFns() {
   window._triggerAutosaveFn = function(reason) {
     _origFn(reason);
     if (typeof _fsaTrigger === 'function') _fsaTrigger();
-    if (typeof _nubeTrigger === 'function') _nubeTrigger(reason);   // v5.115: nube (Supabase), con debounce propio
+    if (typeof _nubeTrigger === 'function') _nubeTrigger(reason);   // v5.116: nube (Supabase), con debounce propio
   };
   window._checkAutosaveFn       = checkAutosaveOnStartReal;
   window._descargarAutosaveFn   = descargarAutosaveReal;
@@ -14507,9 +14409,9 @@ async function _buildSnapshotData() {
                   'tori_dist_overrides','tori_dist_seeded','tori_dist_nuevos',
                   // lista NO TRAER (vetados)
                   'praga_no_traer_v1',
-                  // v5.115: segunda oportunidad de Rotación > límite
+                  // v5.116: segunda oportunidad de Rotación > límite
                   'tori_segunda_oport_v1',
-                  // v5.115: nube (Supabase) — configuración y estado de sincronización
+                  // v5.116: nube (Supabase) — configuración y estado de sincronización
                   'tori_nube_cfg_v1', 'tori_nube_estado_v1'];
   for (const k of lsKeys) {
     try { const v = localStorage.getItem(k); if (v !== null) motorLS[k] = JSON.parse(v); } catch(e) {}
@@ -14762,7 +14664,7 @@ async function _fsaWriteNow() {
       for (const f of savedFotos) fotosMap[f._key] = f.foto;
     } catch(fe) {}
 
-    // v5.115: copiar TODOS los campos de la factura ({...f}) — antes se perdía 'meta'
+    // v5.116: copiar TODOS los campos de la factura ({...f}) — antes se perdía 'meta'
     const facConFotos = (window.TORI && window.TORI.facturas || []).map(f => ({
       ...f,
       rows: f.rows.map((r, i) => {
@@ -14811,7 +14713,7 @@ window.addEventListener('beforeunload', function () {
 
 function _fsaTrigger() {
   if (!_fsaHandle) return;
-  if (window.__nubeEsOnline && window.__nubeEsOnline()) return;   // v5.115: modo consulta no escribe el archivo de disco
+  if (window.__nubeEsOnline && window.__nubeEsOnline()) return;   // v5.116: modo consulta no escribe el archivo de disco
   clearTimeout(_fsaWriteTimer);
   // 10s de calma: el archivo de disco lleva TODAS las fotos y reescribirlo en cada
   // clic congelaba la app (medido: 2,7s por escritura a 61MB de fotos). La bóveda
@@ -14837,7 +14739,7 @@ async function fsaEnlazarOGuardar() {
 
 /* ── Al arrancar: buscar handle guardado en IDB ──────────────────── */
 async function _fsaInit() {
-  if (window.__nubeEsOnline && window.__nubeEsOnline()) { _fsaHubUpdate('online', null); return; }   // v5.115: modo consulta: sin disco
+  if (window.__nubeEsOnline && window.__nubeEsOnline()) { _fsaHubUpdate('online', null); return; }   // v5.116: modo consulta: sin disco
   if (!_fsaSupported) { _fsaHubUpdate('no-soportado', null); return; }
   try {
     const handle = await _fsaIDBGet();
@@ -14848,7 +14750,7 @@ async function _fsaInit() {
       _fsaUpdateBtn('linked');
       _fsaHubUpdate('conectado', handle.name);
       // Escribir estado actual al disco 1.5s después de arrancar.
-      // v5.115: SOLO si hay facturas cargadas — un arranque herido (sin datos) no
+      // v5.116: SOLO si hay facturas cargadas — un arranque herido (sin datos) no
       // debe pisar el backup bueno del disco con un estado vacío.
       setTimeout(() => {
         if (window.TORI && TORI.facturas && TORI.facturas.length) {
@@ -14875,7 +14777,7 @@ function _fsaHubUpdate(estado, nombre) {
   const card   = document.getElementById('fsaHubCard');
   if (!title) return;
 
-  if (estado === 'online') {   // v5.115: modo consulta — la tarjeta de disco no aplica
+  if (estado === 'online') {   // v5.116: modo consulta — la tarjeta de disco no aplica
     if (card) card.style.display = 'none';
     return;
   }
@@ -15031,7 +14933,7 @@ async function _fsaConectarHandle(handle) {
 
 /* ── Botón del Hub ───────────────────────────────────────────────── */
 async function fsaHubAccion() {
-  if (window.__nubeEsOnline && window.__nubeEsOnline()) { toast('En modo consulta no se enlaza archivo en disco: los datos viven en el PC de la oficina.', 'red'); return; }   // v5.115
+  if (window.__nubeEsOnline && window.__nubeEsOnline()) { toast('En modo consulta no se enlaza archivo en disco: los datos viven en el PC de la oficina.', 'red'); return; }   // v5.116
   // CASO 1: Hay handle en memoria → reconectar con un clic
   if (_fsaHandle) {
     try {
@@ -15112,7 +15014,7 @@ async function fsaHubAccion() {
 })();
 
 /* ═══════════════════════════════════════════════════════════════════════
-   v5.115: NUBE (Supabase) — sincronización SIN FOTOS, fase 1
+   v5.116: NUBE (Supabase) — sincronización SIN FOTOS, fase 1
    ─────────────────────────────────────────────────────────────────────
    · El PC de la oficina es el DUEÑO de los datos: sigue guardando igual
      (IndexedDB, localStorage, archivo en disco) y ADEMÁS sube a la nube el
@@ -15136,7 +15038,7 @@ async function fsaHubAccion() {
 const NUBE_CFG_KEY    = 'tori_nube_cfg_v1';     // {url, anonKey, email, rol:'oficina'|'online'}
 const NUBE_ESTADO_KEY = 'tori_nube_estado_v1';  // {conocidos:{clave:{hash,updated_at}}, ultimaSync, ...}
 const NUBE_SESION_KEY = 'tori_nube_sesion_v1';  // {access_token, refresh_token, expires_at, user} — fuera del backup
-const NUBE_APP_VER    = 'v5.115';
+const NUBE_APP_VER    = 'v5.116';
 const NUBE_DEBOUNCE_MS = 8000;
 const NUBE_PERIODICO_MS = 5 * 60 * 1000;
 const NUBE_LOTE_BYTES = 3.5 * 1024 * 1024;
@@ -15656,7 +15558,7 @@ function _nubeAplicarModo() {
   if (online) {
     if (!b) {
       b = document.createElement('div'); b.id = 'nubeBannerOnline';
-      // v5.115: la franja va DENTRO del flujo (debajo de la barra superior), ya no flota encima del contenido
+      // v5.116: la franja va DENTRO del flujo (debajo de la barra superior), ya no flota encima del contenido
       b.style.cssText = 'position:relative;flex-shrink:0;z-index:40;background:linear-gradient(90deg,#0a62c2,#0a84ff);color:#fff;padding:6px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px';
       b.innerHTML = '<span style="font-size:15px">👀</span><div style="flex:1;min-width:220px"><b>Modo consulta</b> · <span id="nubeBannerTxt">datos de la oficina</span> · las fotos solo están en el PC de la oficina · puedes subir facturas nuevas a la Liquidación</div>' +
         '<button onclick="nubeHubAccion()" style="background:#fff;color:#0a62c2;border:none;border-radius:9px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer">↻ Actualizar</button>';
@@ -15730,7 +15632,7 @@ function _nubeInit() {
 _registerAutosaveFns();
 setTimeout(checkAutosaveOnStart, 1000);
 _fsaInit(); // v5.4: recuperar handle de disco si existe // ahora el wrapper sí encuentra la implementación
-_nubeInit(); // v5.115: nube (Supabase) — sincronización sin fotos
+_nubeInit(); // v5.116: nube (Supabase) — sincronización sin fotos
 
 /* ─── v5.2: beforeunload — flush sincrónico antes de cerrar ─────────── */
 window.addEventListener('beforeunload', function() {
@@ -15866,7 +15768,7 @@ document.addEventListener('visibilitychange', function() {
   function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k,v){
     try { localStorage.setItem(k,v); } catch(e){ if(window.diag) diag('DIST storage: '+e.message, e); }
-    // v5.115: todo cambio del Distribuidor (overrides, mercancía nueva) dispara el
+    // v5.116: todo cambio del Distribuidor (overrides, mercancía nueva) dispara el
     // autoguardado a disco (TORI_PRAGA_backup.json), igual que el resto de TORI.
     try { if (typeof window.triggerAutosave === 'function') window.triggerAutosave('distribuidor'); } catch(e){}
   }
@@ -15889,7 +15791,7 @@ document.addEventListener('visibilitychange', function() {
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
   /* ---------- Cargar la orden actual de TORI ---------- */
-  /* ═══ v5.115: el PROVEEDOR real viene de DATOS PARA CHINA (proveedor/tienda de
+  /* ═══ v5.116: el PROVEEDOR real viene de DATOS PARA CHINA (proveedor/tienda de
      praga_china_db_v1, adjuntado por el Motor como r.proveedorChina). Antes el
      Distribuidor usaba por error la columna "contenedor" del macro como proveedor. ═══ */
   function supOf(p){
@@ -15899,7 +15801,7 @@ document.addEventListener('visibilitychange', function() {
   }
   function loadFromOrder(){
     var ordenar = (window.STATE && STATE.ordenar) || [];
-    // v5.115: respaldo — si el Motor aún no adjuntó el proveedor, leerlo directo de Datos para China
+    // v5.116: respaldo — si el Motor aún no adjuntó el proveedor, leerlo directo de Datos para China
     var chinaDB = (window.STATE && STATE.chinaDB) || {};
     if (!ordenar.length){
       if (window.toast) toast('Primero carga el macro y genera la orden de compra','red');
@@ -16041,7 +15943,7 @@ document.addEventListener('visibilitychange', function() {
   }
 
   /* ---------- Motor de inteligencia (percentiles por descripción) ---------- */
-  /* ═══ v5.115: PRIORIDAD DE CADENA — el Distribuidor cruza EN VIVO cada referencia
+  /* ═══ v5.116: PRIORIDAD DE CADENA — el Distribuidor cruza EN VIVO cada referencia
      con toda la cadena de suministro (Stock tienda · San Benito · En camino · Fábrica China)
      y con las ventas históricas del macro (unidades salidas). Una referencia AGOTADA EN
      TODA LA CADENA (ej. DOMINO: sin stock, sin SB, sin camino, sin fábrica) es máxima
@@ -16051,7 +15953,7 @@ document.addEventListener('visibilitychange', function() {
     try {
       var rows = (window.STATE && STATE.rows) || [];
       rows.forEach(function(r){
-        var k = window.toriRefKey ? window.toriRefKey(r.codigo) : norm(r.codigo);   // v5.115: por producto
+        var k = window.toriRefKey ? window.toriRefKey(r.codigo) : norm(r.codigo);   // v5.116: por producto
         var s = Number(r.saldo); if (isFinite(s) && s > 0) stockMap[k] = (stockMap[k]||0) + s;
         var v = Number(r.unidSalidas); if (isFinite(v) && v > 0) ventasMap[k] = (ventasMap[k]||0) + v;
       });
@@ -16062,7 +15964,7 @@ document.addEventListener('visibilitychange', function() {
     try { pcMap = (typeof window.getProdChinaMap === 'function') ? window.getProdChinaMap() : new Map(); } catch(e){ pcMap = new Map(); }
     var info = { urgentes: 0, parciales: 0, nuevosEnCadena: 0, ventasTotal: 0 };
     (pool||[]).forEach(function(p){
-      var k = window.toriRefKey ? window.toriRefKey(p.ref) : norm(p.ref);   // v5.115: por producto
+      var k = window.toriRefKey ? window.toriRefKey(p.ref) : norm(p.ref);   // v5.116: por producto
       p.cadStock = stockMap[k] || 0;
       var sb = sbMap.get(k); p.cadSB = sb == null ? 0 : (typeof sb === 'number' ? sb : (Number(sb.unidades)||0));
       var ec = ecMap.get(k); p.cadEC = ec == null ? 0 : (Number(ec.unidades)||0);
@@ -16168,7 +16070,7 @@ document.addEventListener('visibilitychange', function() {
       var newProds = allNew();
       newProds.forEach(function(p){ p.assignedContainer = null; });
       D.products.forEach(function(p){ p.assignedContainer = null; });
-      // v5.115: la mercanc\u00eda nueva VETADA (lista NO TRAER del Motor) no entra a los contenedores
+      // v5.116: la mercanc\u00eda nueva VETADA (lista NO TRAER del Motor) no entra a los contenedores
       D.ntNuevosExcluidos = 0;
       try {
         var ntDB = (typeof window.getNoTraerDB === 'function') ? window.getNoTraerDB() : {};
@@ -16180,7 +16082,7 @@ document.addEventListener('visibilitychange', function() {
         }
       } catch(e) {}
       var pool = D.filtered.concat(newProds);
-      computeCadena(pool);   // v5.115: cruce en vivo con Stock/SB/Camino/F\u00e1brica + ventas hist\u00f3ricas
+      computeCadena(pool);   // v5.116: cruce en vivo con Stock/SB/Camino/F\u00e1brica + ventas hist\u00f3ricas
 
       D.containers = []; D.rezagos = []; D.sobrantes = []; D.nuevosSinCupo = [];
       D.names = {}; D.sentDocs = {};
@@ -16190,7 +16092,7 @@ document.addEventListener('visibilitychange', function() {
       } else {
         var groups = {};
         pool.forEach(function(p){
-          var k = supOf(p);   // v5.115: separa por el PROVEEDOR de Datos para China, no por el contenedor del macro
+          var k = supOf(p);   // v5.116: separa por el PROVEEDOR de Datos para China, no por el contenedor del macro
           if (!groups[k]) groups[k] = [];
           groups[k].push(p);
         });
@@ -16208,12 +16110,12 @@ document.addEventListener('visibilitychange', function() {
 
   var tierRank = { 'A':0, 'B':1, 'C':2, 'N':1.5 };
   function qualityCmp(a, b){
-    // v5.115: 1\u00ba prioridad de cadena — lo AGOTADO en toda la cadena se queda; lo cubierto parcial cede su cupo
+    // v5.116: 1\u00ba prioridad de cadena — lo AGOTADO en toda la cadena se queda; lo cubierto parcial cede su cupo
     var pc = prioCadenaCmp(a, b);
     if (pc !== 0) return pc;
     var t = (tierRank[a.tier] !== undefined ? tierRank[a.tier] : 3) - (tierRank[b.tier] !== undefined ? tierRank[b.tier] : 3);
     if (t !== 0) return t;
-    // v5.115: 3\u00ba lo que M\u00c1S SE VENDI\u00d3 hist\u00f3ricamente (unidades salidas del macro) va primero
+    // v5.116: 3\u00ba lo que M\u00c1S SE VENDI\u00d3 hist\u00f3ricamente (unidades salidas del macro) va primero
     var va = a.ventas || 0, vb = b.ventas || 0;
     if (va !== vb) return vb - va;
     var da = a.dias > 0 ? a.dias : 9999, db = b.dias > 0 ? b.dias : 9999;
@@ -16256,7 +16158,7 @@ document.addEventListener('visibilitychange', function() {
       descIsHard[desc] = false;
     });
 
-    /* ═══ v5.115: PARÁMETROS ↔ INTELIGENCIA ↔ DISTRIBUCIÓN CONECTADOS.
+    /* ═══ v5.116: PARÁMETROS ↔ INTELIGENCIA ↔ DISTRIBUCIÓN CONECTADOS.
        Antes el límite se inflaba con Math.max(límite, refs÷contenedores) para que
        cupiera TODO — con 134 BOLSOS y 4 contenedores el límite "8 auto" se volvía 34
        y los parámetros no se respetaban. Ahora el límite de la Inteligencia (override
@@ -16273,7 +16175,7 @@ document.addEventListener('visibilitychange', function() {
       if (descIsHard[desc]) productsByDesc[desc].sort(qualityCmp);
     });
 
-    /* ═══ v5.115: el NÚMERO de contenedores lo define el VOLUMEN TOTAL de la orden
+    /* ═══ v5.116: el NÚMERO de contenedores lo define el VOLUMEN TOTAL de la orden
        (ej. 335 m³ ÷ 78 ≈ 4), y los límites por descripción (junta/inteligencia)
        aplican POR CONTENEDOR dentro de esos contenedores: con 4 contenedores y
        límite 8, el cupo total de BOLSO es 8×4=32; el resto va a REZAGOS.
@@ -16310,7 +16212,7 @@ document.addEventListener('visibilitychange', function() {
         cont.newDescCounts[p.desc] = (cont.newDescCounts[p.desc]||0)+1;
       }
       if (p.dias > 0){ cont.diasSum += p.dias; cont.diasCount++; }
-      var sup = supOf(p);   // v5.115: proveedor real (Datos para China)
+      var sup = supOf(p);   // v5.116: proveedor real (Datos para China)
       cont.supplierMix[sup] = (cont.supplierMix[sup]||0)+1;
       p.assignedContainer = cont.id;
     }
@@ -16326,7 +16228,7 @@ document.addEventListener('visibilitychange', function() {
         cont.newDescCounts[p.desc] = Math.max(0, (cont.newDescCounts[p.desc]||0)-1);
       }
       if (p.dias > 0){ cont.diasSum = Math.max(0, cont.diasSum - p.dias); cont.diasCount = Math.max(0, cont.diasCount-1); }
-      var sup = supOf(p);   // v5.115: proveedor real (Datos para China)
+      var sup = supOf(p);   // v5.116: proveedor real (Datos para China)
       cont.supplierMix[sup] = Math.max(0, (cont.supplierMix[sup]||0)-1);
       if (!cont.supplierMix[sup]) delete cont.supplierMix[sup];
     }
@@ -16370,7 +16272,7 @@ document.addEventListener('visibilitychange', function() {
       var items = productsByDesc[desc];
       var limit = descLimits[desc];
       var strategy = (document.getElementById('dpStrategy')||{}).value || 'balanced';
-      // v5.115: si la descripción tiene MÁS refs que su cupo total (límite × contenedores),
+      // v5.116: si la descripción tiene MÁS refs que su cupo total (límite × contenedores),
       // el orden decide quién sobrevive → manda la calidad (cadena → tier → ventas → días),
       // igual que en las reglas duras de la junta. Si todo cabe, la estrategia solo balancea.
       var overBudget = items.length > limit * groupContainers.length;
@@ -16401,7 +16303,7 @@ document.addEventListener('visibilitychange', function() {
             place(cont, p); placed = true;
           }
         }
-        // v5.115: el límite por descripción es REAL para todas (junta E inteligencia).
+        // v5.116: el límite por descripción es REAL para todas (junta E inteligencia).
         // Si todos los contenedores ya llegaron al límite de esta descripción → REZAGO
         // (la junta decide: contenedor extra, subir el límite o recortar).
         // Si hay cupo por límite pero no cabe por volumen → SOBRANTE.
@@ -16415,12 +16317,12 @@ document.addEventListener('visibilitychange', function() {
 
     // FASE 3: recorte al rango exacto [capMin, capMax] — sale lo PEOR del catálogo
     function worstFirst(a, b){
-      // v5.115: al recortar sale PRIMERO lo que tiene cobertura en la cadena; lo agotado en toda la cadena sale de \u00faltimas
+      // v5.116: al recortar sale PRIMERO lo que tiene cobertura en la cadena; lo agotado en toda la cadena sale de \u00faltimas
       var pc = prioCadenaCmp(b, a);
       if (pc !== 0) return pc;
       var t = (tierRank[b.tier]!==undefined?tierRank[b.tier]:3) - (tierRank[a.tier]!==undefined?tierRank[a.tier]:3);
       if (t !== 0) return t;
-      // v5.115: entre iguales, sale primero lo MENOS vendido hist\u00f3ricamente
+      // v5.116: entre iguales, sale primero lo MENOS vendido hist\u00f3ricamente
       var va = a.ventas || 0, vb = b.ventas || 0;
       if (va !== vb) return va - vb;
       var da = a.dias > 0 ? a.dias : 0, db = b.dias > 0 ? b.dias : 0;
@@ -16487,7 +16389,7 @@ document.addEventListener('visibilitychange', function() {
     var totalCbm = D.filtered.reduce(function(s,p){ return s+p.cubTotal; }, 0);
     var totalVal = D.filtered.reduce(function(s,p){ return s+p.valor; }, 0);
     var sups = {};
-    D.filtered.forEach(function(p){ sups[supOf(p)] = 1; });   // v5.115: proveedores reales de Datos para China
+    D.filtered.forEach(function(p){ sups[supOf(p)] = 1; });   // v5.116: proveedores reales de Datos para China
     var diasArr = D.filtered.filter(function(p){ return p.dias > 0; });
     var avgDias = diasArr.length ? diasArr.reduce(function(s,p){ return s+p.dias; },0)/diasArr.length : 0;
     var nNew = allNew().length;
@@ -16522,7 +16424,7 @@ document.addEventListener('visibilitychange', function() {
     if (sup){
       var sc = {};
       D.filtered.forEach(function(p){
-        var k = supOf(p);   // v5.115: proveedor real (Datos para China)
+        var k = supOf(p);   // v5.116: proveedor real (Datos para China)
         if (!sc[k]) sc[k] = {count:0, cbm:0, val:0};
         sc[k].count++; sc[k].cbm += p.cubTotal; sc[k].val += p.valor;
       });
@@ -16538,7 +16440,7 @@ document.addEventListener('visibilitychange', function() {
     if (!el) return;
     if (!D.loaded){ el.innerHTML = ''; return; }
     var sups = {};
-    D.filtered.forEach(function(p){ sups[supOf(p)] = 1; });   // v5.115: proveedores reales de Datos para China
+    D.filtered.forEach(function(p){ sups[supOf(p)] = 1; });   // v5.116: proveedores reales de Datos para China
     var keys = Object.keys(sups).sort();
     var html = '<span class="dp-supfilter '+(D.supFilter==='ALL'?'active':'')+'" onclick="DIST.filterSup(\'ALL\')">Todos</span>';
     keys.forEach(function(k){
@@ -16574,7 +16476,7 @@ document.addEventListener('visibilitychange', function() {
 
     var supplierInfo = {};
     D.filtered.forEach(function(p){
-      var s = supOf(p);   // v5.115: proveedor real (Datos para China)
+      var s = supOf(p);   // v5.116: proveedor real (Datos para China)
       if (!supplierInfo[s]) supplierInfo[s] = {count:0, cbm:0, val:0, conts:{}};
       supplierInfo[s].count++; supplierInfo[s].cbm += p.cubTotal; supplierInfo[s].val += p.valor;
       if (p.assignedContainer && typeof p.assignedContainer === 'number') supplierInfo[s].conts[p.assignedContainer] = 1;
@@ -16747,7 +16649,7 @@ document.addEventListener('visibilitychange', function() {
       (D.cadena && D.cadena.nuevosEnCadena ? '<br><span style="color:#FF9F0A">\u26a0\ufe0f '+D.cadena.nuevosEnCadena+' referencias de mercanc\u00eda NUEVA ya est\u00e1n en la cadena (stock, San Benito, camino o f\u00e1brica) — revisa que no est\u00e9s pidiendo doble.</span>' : '')+
       (D.ntNuevosExcluidos ? '<br><span style="color:#D70015">\ud83d\udeab '+D.ntNuevosExcluidos+' referencias de mercanc\u00eda nueva est\u00e1n en la lista NO TRAER y se excluyeron de la distribuci\u00f3n.</span>' : '')+
       (function(){
-        // v5.115: si los l\u00edmites por descripci\u00f3n dejaron los contenedores cortos, decirlo con n\u00fameros y soluciones
+        // v5.116: si los l\u00edmites por descripci\u00f3n dejaron los contenedores cortos, decirlo con n\u00fameros y soluciones
         if (!D.containers.length || !D.rezagos.length) return '';
         var rezCbm = D.rezagos.reduce(function(s,p){ return s+p.cubTotal; }, 0);
         var avgPct = cbmPlaced / (D.containers.length * capacity) * 100;
@@ -16984,7 +16886,7 @@ document.addEventListener('visibilitychange', function() {
       var foto = p.isNew ? null : fotoOf(p.ref);
       if (foto){
         try {
-          // v5.115: resolución completa de la bóveda (hasta 1200px, sin recomprimir)
+          // v5.116: resolución completa de la bóveda (hasta 1200px, sin recomprimir)
           // para que el proveedor VEA el producto — antes iba a 480px re-comprimida.
           var thumb = await window._fotoThumbForExport(foto, 1200, 0.8);
           var imgId = wb.addImage({ base64: thumb, extension: (String(thumb).slice(5,14)==='image/png' ? 'png' : 'jpeg') });
@@ -17112,7 +17014,7 @@ document.addEventListener('visibilitychange', function() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
 
-  // v5.115: tras restaurar un backup, relee overrides y mercancía nueva de localStorage
+  // v5.116: tras restaurar un backup, relee overrides y mercancía nueva de localStorage
   function reloadStored(){
     try { var ov = lsGet('tori_dist_overrides'); D.overrides = ov ? JSON.parse(ov) : {}; } catch(e){ D.overrides = {}; }
     try { var nb = lsGet('tori_dist_nuevos'); D.newBatches = nb ? JSON.parse(nb) : []; } catch(e){ D.newBatches = []; }
