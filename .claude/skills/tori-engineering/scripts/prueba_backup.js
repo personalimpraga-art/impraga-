@@ -44,7 +44,8 @@ function poblarTodo(env) {
       name: 'CONT_2026_01.xlsx', loaded: '2026-01-10T08:00:00.000Z',
       params: { yd: 7.15, dp: 4150 }, meta: { contenedor: 'C-101', nota: 'llegó completo' },
       rows: [
-        { REFERENCIA: '210-102', DESCRIPCION: 'BOLSO DAMA CUERO', UNIDADES: 120, FOTO: FOTO1 },
+        { REFERENCIA: '210-102', DESCRIPCION: 'BOLSO DAMA CUERO', UNIDADES: 120, FOTO: FOTO1,
+          CAJA_L: 63, CAJA_A: 50, CAJA_H: 55 },   // v5.115: medida de la caja viaja en el backup
         { REFERENCIA: 'PG0001', DESCRIPCION: 'CORTINA DE BAÑO', UNIDADES: 60 },
       ],
     },
