@@ -36,7 +36,7 @@ async function marcar(page, txt) {
     document.querySelectorAll('[data-rec-go]').forEach(e => e.removeAttribute('data-rec-go'));
     const norm = e => (e.innerText || e.getAttribute('aria-label') || e.title || e.id || '').trim().replace(/\s+/g, ' ').slice(0, 60);
     const el = [...document.querySelectorAll(sel)].find(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-      return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && norm(e) === t; });
+      return r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && s.visibility !== 'hidden' && s.display !== 'none' && norm(e) === t; });
     if (!el) return false; el.setAttribute('data-rec-go', '1'); return true;
   }, [SEL_BTN, txt]);
   if (!ok) throw new Error('no se encuentra el botón "' + txt + '" en pantalla');
@@ -47,7 +47,7 @@ async function tocar(page, txt, timeout = 2500) { await (await marcar(page, txt)
 async function botonesVisibles(page) {
   return page.$$eval(SEL_BTN, els => els
     .filter(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-      return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.disabled; })
+      return r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.disabled && r.width * r.height < innerWidth * innerHeight * 0.5; })
     .map((e, i) => {
       const txt = (e.innerText || e.getAttribute('aria-label') || e.title || e.id || '').trim().replace(/\s+/g, ' ').slice(0, 60);
       const sel = e.id ? `#${CSS.escape(e.id)}` : null;
@@ -120,13 +120,13 @@ async function abrir(browser, perfil) {
             if (nuevos.length) siguiente.push({ ruta: [...ruta, b.txt] });
             // volver al punto de partida de este nivel
             await page.goto('file://' + html); await page.waitForTimeout(300);
-            for (const t of ruta) await tocar(page, t, 2000).catch(() => {});
+            for (const t of ruta) { await tocar(page, t, 2000).catch(() => {}); await page.waitForTimeout(350); }
           } catch (e) {
             fallos++;
             entrada.resultado = /intercepts pointer|not visible|outside of the viewport/.test(e.message)
               ? '✗ el botón está tapado por otra pantalla o fuera de la vista' : '✗ no responde: ' + e.message.split('\n')[0].slice(0, 120);
             await page.goto('file://' + html).catch(() => {});
-            for (const t of ruta) await tocar(page, t, 2000).catch(() => {});
+            for (const t of ruta) { await tocar(page, t, 2000).catch(() => {}); await page.waitForTimeout(350); }
           }
         }
       }
