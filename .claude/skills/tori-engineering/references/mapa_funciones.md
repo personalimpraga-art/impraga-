@@ -1,4 +1,4 @@
-# Mapa de funciones · TORI_Praga_v5_113.html
+# Mapa de funciones · TORI_Praga_v5_114.html
 
 Cómo llegar a cada función tocando la app (generado automáticamente).
 
@@ -6,7 +6,7 @@ Cómo llegar a cada función tocando la app (generado automáticamente).
 
 | Función | Cómo llegar | Resultado |
 |---|---|---|
-| T TORI v5.113 Torre Integración · Praga CENTRO Hub Unificado | T TORI v5.113 Torre Integración · Praga CENTRO Hub Unificado | abre: ✓ Verificar Todo |
+| T TORI v5.114 Torre Integración · Praga CENTRO Hub Unificado | T TORI v5.114 Torre Integración · Praga CENTRO Hub Unificado | abre: ✓ Verificar Todo |
 | Hub Unificado | Hub Unificado | ok |
 | Liquidador | Liquidador | abre: 📁 Facturas, 🗜 Comprimir fotos, + Importar |
 | Motor Reorden | Motor Reorden | abre: 📥 Importar Archivos |
@@ -26,7 +26,7 @@ Cómo llegar a cada función tocando la app (generado automáticamente).
 | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi | abre: 📥 Importar Archivos |
 | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d | abre: 🌙, Admin, Cargar catálogo, 💲 Precio: todos, Económico, Medio |
 | 🔧 | 🔧 | ok |
-| ✓ Verificar Todo | T TORI v5.113 Torre Integración · Praga CENTRO Hub Unificado → ✓ Verificar Todo | abre: Verificar Igualdad ✓, ● Backup ⬇ |
+| ✓ Verificar Todo | T TORI v5.114 Torre Integración · Praga CENTRO Hub Unificado → ✓ Verificar Todo | abre: Verificar Igualdad ✓, ● Backup ⬇ |
 | 📁 Facturas | Liquidador → 📁 Facturas | abre: ● Backup ⬇, + Agregar Factura, ← Ver Liquidación |
 | 🗜 Comprimir fotos | Liquidador → 🗜 Comprimir fotos | abre: ● Backup ⬇ |
 | + Importar | Liquidador → + Importar | abre: ● Backup ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
