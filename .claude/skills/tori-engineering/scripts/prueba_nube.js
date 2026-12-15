@@ -10,6 +10,7 @@
  *   E. Borrar en la oficina → lápida → desaparece en online. Online nunca borra nada de la oficina.
  *   F. Oficina herida (sin facturas, pero recuerda que las tenía): NO manda lápidas ni pisa la nube; baja lo que hay.
  *   G. Sin internet / error de red: TORI sigue igual; sesión vencida → se refresca sola.
+ *   H. TORI.exe (v5.118): rol oficina por defecto, aviso si se elige consulta, backup en disco al volver a oficina.
  *
  * Uso:  node prueba_nube.js [dir_bloques]        (default /tmp/tori_bloques)
  */
@@ -240,6 +241,33 @@ async function main() {
   r = await A.ctx.nubeSincronizar('prueba-G3');
   check(nube.log.slice(logAntes).some(l => l.query.includes('refresh_token')) && JSON.parse(A.localStorage.getItem('tori_nube_sesion_v1')).access_token === 'tok-refrescado' && !r.omitido, 'G3: sesión vencida → se refresca sola y sincroniza');
   check(evalCtx(A, "typeof _nubeHttpCurl === 'undefined' && typeof _nubeExcelSinFotos === 'function' && typeof nubeAbrirConfig === 'function'"), 'G4: sin transporte curl (decisión 2026-12-10), Excel sin fotos online y pantalla de configuración presentes');
+
+
+  /* ── H. TORI.exe (v5.118): rol oficina por defecto, aviso si se elige consulta, backup vuelve al cambiar a oficina ── */
+  console.log('── H. TORI.exe: blindaje del rol (v5.118) ──');
+  const capH = [];
+  const H = await bootear(dirBloques, nube, 'online', capH, true);
+  H.localStorage.removeItem('tori_nube_cfg_v1');                      // sin configuración previa
+  H.ctx.location.protocol = 'tori:';                                  // el esquema propio de TORI.exe
+  check(evalCtx(H, '_nubeEsExe()'), 'H0: con esquema tori:// TORI se reconoce como TORI.exe');
+  const creados = []; const origCreate = H.doc.createElement.bind(H.doc);
+  H.doc.createElement = tag => { const el = origCreate(tag); creados.push(el); return el; };
+  H.ctx.nubeAbrirConfig();
+  const ov = creados.find(e => e.id === 'nubeCfgOverlay');
+  check(!!ov && /value="oficina" checked/.test(ov.innerHTML) && !/value="online" checked/.test(ov.innerHTML), 'H1: en TORI.exe sin configurar, el modal marca "El PC de la oficina" por defecto');
+  let preguntas = 0; H.ctx.window.toriConfirm = async () => { preguntas++; return false; };
+  let rolElegido = 'online';
+  H.doc.querySelector = sel => (String(sel).includes('nubeCfgRol')) ? { value: rolElegido, checked: false } : null;
+  const setH = (id, v) => { H.doc.getElementById(id).value = v; };
+  setH('nubeCfgUrl', URL_NUBE); setH('nubeCfgKey', 'sb_publishable_prueba'); setH('nubeCfgEmail', 'andres@prueba.com'); setH('nubeCfgPass', CLAVE_OK);
+  await H.ctx.__nubeCfgGuardar();
+  check(preguntas === 1 && !H.localStorage.getItem('tori_nube_cfg_v1'), 'H2: elegir consulta en TORI.exe pregunta antes y, al decir que no, no guarda la configuración');
+  H.localStorage.setItem('tori_nube_cfg_v1', JSON.stringify({ url: URL_NUBE, anonKey: 'sb_publishable_prueba', email: 'andres@prueba.com', rol: 'online' }));
+  let fsaInits = 0; H.ctx._fsaInit = () => { fsaInits++; };
+  rolElegido = 'oficina';
+  await H.ctx.__nubeCfgGuardar();
+  const cfgH = JSON.parse(H.localStorage.getItem('tori_nube_cfg_v1') || '{}');
+  check(cfgH.rol === 'oficina' && fsaInits === 1 && preguntas === 1, 'H3: al pasar de consulta a oficina no pregunta, guarda el rol y vuelve el backup en disco sin reiniciar');
 
   console.log(ok ? `\n★ NUBE: PASARON ${n}/${n} verificaciones` : `\n★ NUBE: FALLARON (${n} verificaciones)`);
   process.exit(ok ? 0 : 1);
