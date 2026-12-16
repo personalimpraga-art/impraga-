@@ -12,6 +12,8 @@
 --           | 'sec:motor:<lsKey>' | 'sec:pi2:catalogo' | 'sec:pi2:meta' | 'fac:<nombre archivo>'
 --    tipo:  'seccion' | 'factura'
 --    datos: JSON sin fotos (null cuando borrada=true → lápida)
+--           Desde v5_119 las secciones de más de 150 KB viajan comprimidas:
+--           {"__toriGz":1,"n":<caracteres del JSON original>,"b64":"<gzip en base64>"} (el esquema NO cambia)
 --    hash:  cyrb53 del JSON canónico (lo calcula TORI; '' en lápidas)
 --    origen: 'oficina' | 'online' (quién escribió por última vez)
 create table if not exists public.tori_nube (

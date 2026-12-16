@@ -11,6 +11,8 @@
  *   F. Oficina herida (sin facturas, pero recuerda que las tenía): NO manda lápidas ni pisa la nube; baja lo que hay.
  *   G. Sin internet / error de red: TORI sigue igual; sesión vencida → se refresca sola.
  *   H. TORI.exe (v5.118): rol oficina por defecto, aviso si se elige consulta, backup en disco al volver a oficina.
+ *   I. Secciones grandes (v5_119): viajan comprimidas (gzip + base64) y en envíos de ~1 MB; la consulta las lee,
+ *      tolera filas dañadas y filas sin comprimir, y un equipo que venía de la versión anterior se cura solo.
  *
  * Uso:  node prueba_nube.js [dir_bloques]        (default /tmp/tori_bloques)
  */
@@ -268,6 +270,93 @@ async function main() {
   await H.ctx.__nubeCfgGuardar();
   const cfgH = JSON.parse(H.localStorage.getItem('tori_nube_cfg_v1') || '{}');
   check(cfgH.rol === 'oficina' && fsaInits === 1 && preguntas === 1, 'H3: al pasar de consulta a oficina no pregunta, guarda el rol y vuelve el backup en disco sin reiniciar');
+
+
+  /* ── I. Secciones grandes (v5_119): viajan comprimidas y en envíos de ~1 MB ──
+     Caso real 2026-12-16: el historial del Motor (18 fotos × 4.224 refs ≈ 3,7 MB) subía en UN envío que
+     tardó 20–23 s y la base lo canceló dos veces (límite de 8 s), frenando de paso a Praga Retail. */
+  console.log('── I. Secciones grandes comprimidas y envíos pequeños (v5_119) ──');
+  const zlib = require('zlib');
+  const abrir = d => (d && d.__toriGz === 1) ? JSON.parse(zlib.gunzipSync(Buffer.from(d.b64, 'base64')).toString('utf8')) : d;
+  const MB = 1024 * 1024, K_HIST = 'sec:motor:praga_reorden_history_v1', K_COST = 'sec:motor:praga_cost_db_v1';
+  const nubeI = crearNubeFalsa();
+  const I = await bootear(dirBloques, nubeI, 'oficina', [], true);
+  poblarOficina(I);
+  const cats = ['BOLSOS', 'HOGAR', 'BELLEZA', 'COCINA', 'JUGUETERIA'], sts = ['ORDENAR', 'TIENE_INVENTARIO', 'ROTACION_LENTA', 'NO_TRAER'];
+  const histGrande = [];
+  for (let s = 0; s < 18; s++) {
+    const rows = [];
+    for (let i = 0; i < 4224; i++) rows.push([(200 + (i % 130)) + '-' + (i + 1) + (i % 40 === 0 ? '/Q' + i : ''), cats[i % 5], sts[(i + s) % 4], 'ABC'[i % 3], (i * 7 + s) % 400, (i * 13 + s * 5) % 900]);
+    histGrande.push({ date: '2026-11-' + String(10 + s), ts: 1795000000000 + s * 86400000, fileName: 'MACRO ' + s + ' ñ.xlsx', totalSkus: 4224, totalOrdenar: 940, cubTotal: 512.37 + s, rows });
+  }
+  const costGrande = {};
+  for (let i = 0; i < 6342; i++) costGrande[(200 + (i % 130)) + '-' + (i + 1)] = { costo: 1000 + i * 3, nombre: 'BOLSO DAMA CUERO Ñ ' + i, liquidador: { precioSugerido: 2500 + i * 7, factura: 'FACTURA 2026-07-27 PRAGA-141', fecha: '2026-07-27' }, historial: [{ f: '2026-01-10', c: 900 + i }, { f: '2026-05-02', c: 950 + i }] };
+  I.localStorage.setItem('praga_reorden_history_v1', JSON.stringify(histGrande));
+  I.localStorage.setItem('praga_cost_db_v1', JSON.stringify(costGrande));
+  const pesoHist = JSON.stringify(histGrande).length, pesoCost = JSON.stringify(costGrande).length;
+  const postsDesde = desde => nubeI.log.slice(desde).filter(l => l.metodo === 'POST' && l.ruta === '/rest/v1/tori_nube');
+  let desdeI = nubeI.log.length;
+  r = await I.ctx.nubeSincronizar('prueba-I');
+  let posts = postsDesde(desdeI);
+  const maxPost = Math.max.apply(null, posts.map(p => p.bytes));
+  check(pesoHist > 3 * MB && pesoCost > 1 * MB, `I0: datos de tamaño real sembrados (historial ${(pesoHist / MB).toFixed(2)} MB, costos ${(pesoCost / MB).toFixed(2)} MB de JSON)`);
+  check(posts.length >= 1 && maxPost <= 1 * MB && r.envios === posts.length, `I1: ningún envío pasa de 1 MB (el mayor: ${(maxPost / 1024).toFixed(0)} KB en ${posts.length} envío(s); antes un solo envío llevaba ${(pesoHist / MB).toFixed(2)} MB)`);
+  const filaH = nubeI.filas[K_HIST], filaC = nubeI.filas[K_COST];
+  check(filaH.datos.__toriGz === 1 && filaH.datos.n === pesoHist && filaH.datos.b64.length < pesoHist / 4, `I2: el historial viaja comprimido (${(filaH.datos.b64.length / 1024).toFixed(0)} KB en vez de ${(pesoHist / 1024).toFixed(0)} KB)`);
+  check(JSON.stringify(abrir(filaH.datos)) === JSON.stringify(histGrande) && JSON.stringify(abrir(filaC.datos)) === JSON.stringify(costGrande), 'I3: al descomprimir sale EXACTAMENTE lo mismo que hay en la oficina (historial y costos, carácter por carácter)');
+  check(filaH.hash === evalCtx(I, '_nubeHash(_nubeCanon(JSON.parse(localStorage.getItem("praga_reorden_history_v1"))))'), 'I4: el hash se calcula sobre el dato original (la comparación local/nube no cambia)');
+  check(!nubeI.filas['sec:params'].datos.__toriGz && !nubeI.filas['sec:sanBenito'].datos.__toriGz && !nubeI.filas['fac:F1'].datos.__toriGz && nubeI.filas['fac:F1'].datos.name === 'F1', 'I5: las secciones pequeñas y las facturas siguen viajando igual que antes (sin comprimir)');
+  const todoAbierto = JSON.stringify(Object.values(nubeI.filas).map(f => abrir(f.datos)));
+  check(!todoAbierto.includes('FOTOPRUEBA') && !todoAbierto.includes('data:image'), 'I6: ni una foto en la nube, tampoco DENTRO de lo comprimido');
+  desdeI = nubeI.log.length;
+  r = await I.ctx.nubeSincronizar('prueba-I2');
+  check(r.subidas === 0 && r.envios === 0 && postsDesde(desdeI).length === 0, 'I7: segunda sincronización sin cambios → 0 envíos (lo comprimido no se vuelve a subir)');
+  // la foto de hoy se actualiza (mismo archivo, mismo día) → cambia SOLO el historial
+  const hist2 = JSON.parse(JSON.stringify(histGrande)); hist2[17].rows[5][5] = 12345; hist2[17].ts += 1000;
+  I.localStorage.setItem('praga_reorden_history_v1', JSON.stringify(hist2));
+  desdeI = nubeI.log.length;
+  r = await I.ctx.nubeSincronizar('prueba-I3');
+  posts = postsDesde(desdeI);
+  check(r.subidas === 1 && posts.length === 1 && posts[0].bytes <= 1 * MB && abrir(nubeI.filas[K_HIST].datos)[17].rows[5][5] === 12345, `I8: cambia el historial → sube SOLO esa fila en un envío de ${(posts[0] ? posts[0].bytes / 1024 : 0).toFixed(0)} KB`);
+
+  // Consulta nueva: baja lo comprimido y queda idéntico a la oficina
+  const J = await bootear(dirBloques, nubeI, 'online', [], true);
+  r = await J.ctx.nubeSincronizar('prueba-I4');
+  check(J.localStorage.getItem('praga_reorden_history_v1') === JSON.stringify(hist2) && J.localStorage.getItem('praga_cost_db_v1') === JSON.stringify(costGrande) && r.ilegibles === 0, 'I9: el equipo de consulta descomprime y queda con el historial y los costos IDÉNTICOS a los de la oficina');
+  check(JSON.parse(J.localStorage.getItem('tori_nube_estado_v1')).formato === 2 && J.ctx.TORI.facturas.length === 2, 'I10: la consulta recuerda el formato nuevo y bajó también las facturas');
+  // Fila dañada en la nube: no se aplica, no se recuerda y lo local queda intacto
+  const filaCBuena = Object.assign({}, nubeI.filas[K_COST]);
+  nubeI.filas[K_COST] = Object.assign({}, filaCBuena, { datos: { __toriGz: 1, n: 10, b64: 'QUJDREVGRw==' }, hash: 'hash-danado' });
+  let errI = null; try { r = await J.ctx.nubeSincronizar('prueba-I5'); } catch (e) { errI = e.message; }
+  const estJ = JSON.parse(J.localStorage.getItem('tori_nube_estado_v1'));
+  check(!errI && r.ilegibles === 1 && J.localStorage.getItem('praga_cost_db_v1') === JSON.stringify(costGrande) && estJ.conocidos[K_COST].hash !== 'hash-danado', 'I11: una fila comprimida dañada NO se aplica ni se da por vista: lo local queda intacto y se reintenta después');
+  nubeI.filas[K_COST] = filaCBuena;
+  // Compatibilidad hacia atrás: una oficina que aún no se actualizó sube el historial SIN comprimir → la consulta nueva lo lee igual
+  const hist3 = JSON.parse(JSON.stringify(hist2)); hist3[0].totalOrdenar = 777;
+  nubeI.filas[K_HIST] = Object.assign({}, nubeI.filas[K_HIST], { datos: hist3, hash: 'hash-plano-viejo', updated_at: new Date(Date.now() + 5000).toISOString() });
+  r = await J.ctx.nubeSincronizar('prueba-I6');
+  check(JSON.parse(J.localStorage.getItem('praga_reorden_history_v1'))[0].totalOrdenar === 777 && r.ilegibles === 0, 'I12: una fila grande SIN comprimir (oficina aún en la versión anterior) se sigue leyendo bien');
+  // Consulta que venía de la versión anterior: guardó el envoltorio comprimido como si fuera el dato → se cura sola
+  desdeI = nubeI.log.length;
+  r = await I.ctx.nubeSincronizar('prueba-I7');   // la oficina (dueña de las secciones) vuelve a dejar su historial, comprimido
+  check(nubeI.filas[K_HIST].datos.__toriGz === 1 && JSON.stringify(abrir(nubeI.filas[K_HIST].datos)) === JSON.stringify(hist2), 'I13: la oficina gana el conflicto de la sección y la deja otra vez comprimida');
+  const Kc = await bootear(dirBloques, nubeI, 'online', [], true);
+  const conocidosViejos = {}; Object.values(nubeI.filas).forEach(f => { conocidosViejos[f.clave] = { hash: f.hash, updated_at: f.updated_at }; });
+  Kc.localStorage.setItem('tori_nube_estado_v1', JSON.stringify({ conocidos: conocidosViejos, primeraCargaHecha: true }));   // sin "formato": venía de antes
+  Kc.localStorage.setItem('praga_reorden_history_v1', JSON.stringify(nubeI.filas[K_HIST].datos));                          // el envoltorio, mal guardado
+  r = await Kc.ctx.nubeSincronizar('prueba-I8');
+  check(Kc.localStorage.getItem('praga_reorden_history_v1') === JSON.stringify(hist2) && JSON.parse(Kc.localStorage.getItem('tori_nube_estado_v1')).formato === 2, 'I14: un equipo de consulta que venía de la versión anterior vuelve a bajar las secciones UNA vez y queda sano');
+  const antesK = nubeI.log.length;
+  r = await Kc.ctx.nubeSincronizar('prueba-I9');
+  check(r.bajadas === 0 && !nubeI.log.slice(antesK).some(l => l.ruta.includes('tori_nube_leer')), 'I15: …y a la siguiente ya no baja nada (no se queda bajando todo cada vez)');
+  // Navegador sin compresión: la oficina sube como antes (no se rompe)
+  const nubeL = crearNubeFalsa();
+  const L = await bootear(dirBloques, nubeL, 'oficina', [], true);
+  poblarOficina(L);
+  L.ctx.CompressionStream = undefined;
+  L.localStorage.setItem('praga_cost_db_v1', JSON.stringify(costGrande));
+  r = await L.ctx.nubeSincronizar('prueba-I10');
+  check(!nubeL.filas[K_COST].datos.__toriGz && Object.keys(nubeL.filas[K_COST].datos).length === 6342 && r.subidas > 0, 'I16: en un navegador sin compresión la sección sube sin comprimir, como antes (nada se rompe)');
 
   console.log(ok ? `\n★ NUBE: PASARON ${n}/${n} verificaciones` : `\n★ NUBE: FALLARON (${n} verificaciones)`);
   process.exit(ok ? 0 : 1);

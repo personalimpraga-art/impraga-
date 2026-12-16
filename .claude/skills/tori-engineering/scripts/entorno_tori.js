@@ -173,6 +173,8 @@ function crearEntorno(opts) {
     queueMicrotask, Promise, JSON, Math, Date, Array, Object, String, Number,
     Boolean, RegExp, Error, TypeError, Map, Set, WeakMap, parseFloat, parseInt,
     isNaN, isFinite, encodeURIComponent, decodeURIComponent, escape, unescape,
+    // v5_119: la nube comprime las secciones grandes (gzip + base64)
+    TextEncoder, TextDecoder, CompressionStream, DecompressionStream, btoa, atob,
     Uint8Array, ArrayBuffer, Blob, File, FileReader: function () { this.readAsDataURL = () => {}; this.readAsArrayBuffer = () => {}; },
     URL: { createObjectURL: () => 'blob:falso', revokeObjectURL: () => {} },
     fetch: () => Promise.reject(new Error('fetch deshabilitado en pruebas')),

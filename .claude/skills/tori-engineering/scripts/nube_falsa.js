@@ -21,7 +21,7 @@ function crearNubeFalsa() {
     const h = {}; Object.keys(headers || {}).forEach(k => { h[k.toLowerCase()] = headers[k]; });
     const u = new URL(url, 'http://falsa.local');
     const ruta = u.pathname;
-    log.push({ metodo, ruta, query: u.search });
+    log.push({ metodo, ruta, query: u.search, bytes: body ? String(body).length : 0 });
     if (!h.apikey) return [401, JSON.stringify({ message: 'No API key found in request' })];
     if (ruta === '/auth/v1/token' && metodo === 'POST') {
       const b = JSON.parse(body || '{}');
