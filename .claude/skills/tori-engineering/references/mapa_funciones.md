@@ -1,4 +1,4 @@
-# Mapa de funciones · TORI_Praga_v5_114.html
+# Mapa de funciones · TORI_Praga_v5_120.html
 
 Cómo llegar a cada función tocando la app (generado automáticamente).
 
@@ -6,7 +6,7 @@ Cómo llegar a cada función tocando la app (generado automáticamente).
 
 | Función | Cómo llegar | Resultado |
 |---|---|---|
-| T TORI v5.114 Torre Integración · Praga CENTRO Hub Unificado | T TORI v5.114 Torre Integración · Praga CENTRO Hub Unificado | abre: ✓ Verificar Todo |
+| T TORI v5.120 Torre Integración · Praga CENTRO Hub Unificado | T TORI v5.120 Torre Integración · Praga CENTRO Hub Unificado | abre: ✓ Verificar Todo |
 | Hub Unificado | Hub Unificado | ok |
 | Liquidador | Liquidador | abre: 📁 Facturas, 🗜 Comprimir fotos, + Importar |
 | Motor Reorden | Motor Reorden | abre: 📥 Importar Archivos |
@@ -26,7 +26,7 @@ Cómo llegar a cada función tocando la app (generado automáticamente).
 | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi | abre: 📥 Importar Archivos |
 | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d | abre: 🌙, Admin, Cargar catálogo, 💲 Precio: todos, Económico, Medio |
 | 🔧 | 🔧 | ok |
-| ✓ Verificar Todo | T TORI v5.114 Torre Integración · Praga CENTRO Hub Unificado → ✓ Verificar Todo | abre: Verificar Igualdad ✓, ● Backup ⬇ |
+| ✓ Verificar Todo | T TORI v5.120 Torre Integración · Praga CENTRO Hub Unificado → ✓ Verificar Todo | abre: Verificar Igualdad ✓, ● Backup ⬇ |
 | 📁 Facturas | Liquidador → 📁 Facturas | abre: ● Backup ⬇, + Agregar Factura, ← Ver Liquidación |
 | 🗜 Comprimir fotos | Liquidador → 🗜 Comprimir fotos | abre: ● Backup ⬇ |
 | + Importar | Liquidador → + Importar | abre: ● Backup ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
@@ -69,9 +69,11 @@ Cómo llegar a cada función tocando la app (generado automáticamente).
 | Función | Cómo llegar | Resultado |
 |---|---|---|
 | ☰ | ☰ | abre: Hub Unificado, Liquidador, Motor Reorden, PI2 Catálogo, Verificar Igualdad, Importar Archivos |
-| ○ Backup ⬇ | ○ Backup ⬇ | abre: ● Backup ⬇ |
-| ⬇ | ⬇ | abre: ● Backup ⬇ |
+| ○ ⬇ | ○ ⬇ | abre: ● ⬇ |
+| ⬇ | ⬇ | abre: ● ⬇ |
 | ☁ Sin configurar | ☁ Sin configurar | abre: Cerrar, Entrar y guardar |
+| 🇨🇳 Viaje China | 🇨🇳 Viaje China | ok |
+| ✓ Verificar | ✓ Verificar | ok |
 | ⬇ Descargar backup | ⬇ Descargar backup | abre: ⬇ Backup completo |
 | 📷 Con fotos | 📷 Con fotos | abre: 📷 Backup + fotos |
 | Enlazar archivo | Enlazar archivo | abre: 📂 Tengo un archivo existente — abrirlo y cargar mis datos, ✨ Crear archivo nuevo — guardar lo que hay en TORI aquí, Cancelar |
@@ -80,31 +82,31 @@ Cómo llegar a cada función tocando la app (generado automáticamente).
 | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi | abre: 📥 Importar Archivos |
 | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d | abre: 🌙, Admin, Cargar catálogo, 💲 Precio: todos, Económico, Medio |
 | 🔧 | 🔧 | ok |
-| Hub Unificado | ☰ → Hub Unificado | abre: ● Backup ⬇ |
-| Liquidador | ☰ → Liquidador | abre: ● Backup ⬇, 📁 Facturas, 🗜 Comprimir fotos, + Importar |
-| Motor Reorden | ☰ → Motor Reorden | abre: ● Backup ⬇, 📥 Importar Archivos |
-| PI2 Catálogo | ☰ → PI2 Catálogo | abre: ● Backup ⬇, 🌙, Admin, Cargar catálogo, 💲 Precio: todos, Económico |
-| Verificar Igualdad | ☰ → Verificar Igualdad | abre: ● Backup ⬇, ✓ Verificar Todo |
-| Importar Archivos | ☰ → Importar Archivos | abre: ● Backup ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
-| ● Backup ⬇ | ○ Backup ⬇ → ● Backup ⬇ | ok |
-| Cerrar | ☁ Sin configurar → Cerrar | abre: ● Backup ⬇ |
-| Entrar y guardar | ☁ Sin configurar → Entrar y guardar | abre: ● Backup ⬇ |
-| ⬇ Backup completo | ⬇ Descargar backup → ⬇ Backup completo | abre: ● Backup ⬇ |
-| 📷 Backup + fotos | 📷 Con fotos → 📷 Backup + fotos | abre: ● Backup ⬇ |
-| 📂 Tengo un archivo existente — abrirlo y cargar mis datos | Enlazar archivo → 📂 Tengo un archivo existente — abrirlo y cargar mis datos | abre: ● Backup ⬇ |
-| ✨ Crear archivo nuevo — guardar lo que hay en TORI aquí | Enlazar archivo → ✨ Crear archivo nuevo — guardar lo que hay en TORI aquí | abre: ● Backup ⬇ |
-| Cancelar | Enlazar archivo → Cancelar | abre: ● Backup ⬇ |
-| 📁 Facturas | 🚢 Liquidador de Contenedores Calcula precios COP a partir d → 📁 Facturas | abre: ● Backup ⬇, + Agregar Factura, ← Ver Liquidación |
-| 🗜 Comprimir fotos | 🚢 Liquidador de Contenedores Calcula precios COP a partir d → 🗜 Comprimir fotos | abre: ● Backup ⬇ |
-| + Importar | 🚢 Liquidador de Contenedores Calcula precios COP a partir d → + Importar | abre: ● Backup ⬇, ⬇, ☁ Sin configurar, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI |
-| 📥 Importar Archivos | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi → 📥 Importar Archivos | abre: ● Backup ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
-| 🌙 | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 🌙 | abre: ● Backup ⬇, ☀️ |
-| Admin | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Admin | abre: ● Backup ⬇, Cancelar, Entrar |
-| Cargar catálogo | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Cargar catálogo | abre: ● Backup ⬇ |
-| 💲 Precio: todos | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 💲 Precio: todos | abre: ● Backup ⬇ |
-| Económico | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Económico | abre: ● Backup ⬇ |
-| Medio | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Medio | abre: ● Backup ⬇ |
-| Alto | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Alto | abre: ● Backup ⬇, 📦 Caja: todas |
-| 🆕 Novedades | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 🆕 Novedades | abre: ● Backup ⬇ |
-| ⭐ Favoritos | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → ⭐ Favoritos | abre: ● Backup ⬇ |
-| 🛒 Mi pedido | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 🛒 Mi pedido | abre: ● Backup ⬇ |
+| Hub Unificado | ☰ → Hub Unificado | abre: ● ⬇ |
+| Liquidador | ☰ → Liquidador | abre: ● ⬇, 📁 Facturas, 🗜 Comprimir fotos, + Importar |
+| Motor Reorden | ☰ → Motor Reorden | abre: ● ⬇, 📥 Importar Archivos |
+| PI2 Catálogo | ☰ → PI2 Catálogo | abre: ● ⬇, 🌙, Admin, Cargar catálogo, 💲 Precio: todos, Económico |
+| Verificar Igualdad | ☰ → Verificar Igualdad | abre: ● ⬇, ✓ Verificar Todo |
+| Importar Archivos | ☰ → Importar Archivos | abre: ● ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
+| ● ⬇ | ○ ⬇ → ● ⬇ | ok |
+| Cerrar | ☁ Sin configurar → Cerrar | abre: ● ⬇ |
+| Entrar y guardar | ☁ Sin configurar → Entrar y guardar | abre: ● ⬇ |
+| ⬇ Backup completo | ⬇ Descargar backup → ⬇ Backup completo | abre: ● ⬇ |
+| 📷 Backup + fotos | 📷 Con fotos → 📷 Backup + fotos | abre: ● ⬇ |
+| 📂 Tengo un archivo existente — abrirlo y cargar mis datos | Enlazar archivo → 📂 Tengo un archivo existente — abrirlo y cargar mis datos | abre: ● ⬇ |
+| ✨ Crear archivo nuevo — guardar lo que hay en TORI aquí | Enlazar archivo → ✨ Crear archivo nuevo — guardar lo que hay en TORI aquí | abre: ● ⬇ |
+| Cancelar | Enlazar archivo → Cancelar | abre: ● ⬇ |
+| 📁 Facturas | 🚢 Liquidador de Contenedores Calcula precios COP a partir d → 📁 Facturas | abre: ● ⬇, + Agregar Factura, ← Ver Liquidación |
+| 🗜 Comprimir fotos | 🚢 Liquidador de Contenedores Calcula precios COP a partir d → 🗜 Comprimir fotos | abre: ● ⬇ |
+| + Importar | 🚢 Liquidador de Contenedores Calcula precios COP a partir d → + Importar | abre: ● ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
+| 📥 Importar Archivos | 🔄 Motor Praga Reorden Analiza el macro de inventario. Clasi → 📥 Importar Archivos | abre: ● ⬇, Cambiarlos en el Liquidador →, 📄 Facturas China (.xlsx) Formato A (PRAGA original) o Forma, 📊 Macro Inventario (.xlsm / .xlsx) MACRO_ANALISIS_INVENTARI, 🏬 Bodega San Benito (.xlsx) Columna A: código · Columna B: , 🏭 Producción China (.xlsx) Sube la misma orden de compra ch |
+| 🌙 | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 🌙 | abre: ● ⬇, ☀️ |
+| Admin | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Admin | abre: ● ⬇, Cancelar, Entrar |
+| Cargar catálogo | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Cargar catálogo | abre: ● ⬇ |
+| 💲 Precio: todos | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 💲 Precio: todos | abre: ● ⬇ |
+| Económico | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Económico | abre: ● ⬇ |
+| Medio | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Medio | abre: ● ⬇ |
+| Alto | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → Alto | abre: ● ⬇, 📦 Caja: todas |
+| 🆕 Novedades | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 🆕 Novedades | abre: ● ⬇ |
+| ⭐ Favoritos | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → ⭐ Favoritos | abre: ● ⬇ |
+| 🛒 Mi pedido | 📋 PI2 Pre-pedido China Catálogo para clientes con precios d → 🛒 Mi pedido | abre: ● ⬇ |
